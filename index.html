@@ -1179,7 +1179,7 @@ sheet(it?'Edit item':'Add item','<label for="pnn">Name</label><input id="pnn" ma
 function rMood(){var el=$('mood');if(!el)return;var D=S.mood||(S.mood={}),now=new Date();if(!moodV)moodV={y:now.getFullYear(),m:now.getMonth()};
 var y=moodV.y,mo=moodV.m,first=new Date(y,mo,1),dim=new Date(y,mo+1,0).getDate(),off=first.getDay(),pre=y+'-'+pad(mo+1)+'-',td=ymd(0),cur=(y===now.getFullYear()&&mo===now.getMonth()),days=0;
 for(var d=1;d<=dim;d++)if((D[pre+pad(d)]||[]).length)days++;
-var h='<div class="pnh"><div><div class="disp title">Mood</div><div class="sub">How are you feeling?</div></div></div><div class="mchips">'+MOODS.map(function(m){return'<button class="mchip" data-a="mpick" data-k="'+m[0]+'"><i style="background:'+m[2]+'"></i>'+m[1]+'</button>'}).join('')+'</div>';
+var h='<div class="pnh"><div><div class="disp title">Mood</div><div class="sub">life is too short for mental spirals</div></div></div><div class="mchips">'+MOODS.map(function(m){return'<button class="mchip" data-a="mpick" data-k="'+m[0]+'"><i style="background:'+m[2]+'"></i>'+m[1]+'</button>'}).join('')+'</div>';
 var tl=(D[td]||[]).slice().sort(function(a,b){return a.t-b.t});
 h+='<div class="sec slim" style="margin-top:18px"><h3>TODAY</h3></div>'+(tl.length?'<div class="mchips mtd">'+tl.map(function(e){var m=mInfo(e.k);return'<button class="mchip" data-a="medit" data-d="'+td+'" data-id="'+e.id+'"><i style="background:'+m[2]+'"></i>'+m[1]+'</button>'}).join('')+'</div>':'<div class="none" style="margin-top:8px">Nothing logged yet. Tap a mood above.</div>');
 h+='<div class="mcard mcal dmood" style="margin-top:16px"><div class="mmh"><button class="mnav" data-a="moprev" aria-label="Previous month">‹</button><div><span class="ml">'+first.toLocaleDateString([],{month:'long',year:'numeric'})+'</span><b class="mdays">'+days+(days===1?' day':' days')+' logged</b></div><button class="mnav" data-a="monext"'+(cur?' disabled':'')+' aria-label="Next month">›</button></div><div class="mgrid">'+['S','M','T','W','T','F','S'].map(function(x){return'<i class="mw">'+x+'</i>'}).join('');
@@ -1739,7 +1739,7 @@ function dbkUsed(d,id){var t=d.t[id]||{};return(t.sp||0)+(t.run?dbkNow()-t.run:0
 function dbk(){var d=S.dbk;if(!d){d=S.dbk={free:0,habs:DBK_DEF.map(function(n,i){return{id:'h'+i,n:n}}),al:{},t:{},tpl:[],sel:'',day:ymd(0),ask:null,saved:''}}
 d.ci=d.ci||[];d.cp=d.cp||{};d.cd=d.cd||{};d.al=d.al||{};d.t=d.t||{};d.tpl=d.tpl||[];d.habs=d.habs||[];d.dn=d.dn||{};if(!d.noRest){d.noRest=1;d.habs=d.habs.filter(function(h){return!(h.id==='h5'&&h.n==='Rest'&&!(d.al[h.id]>0)&&dbkUsed(d,h.id)<1000)});save()}
 if(d.day!==ymd(0)){var items=[];d.habs.forEach(function(h){var a=d.al[h.id]||0,u=dbkUsed(d,h.id);if(a>0||u>=60000)items.push({n:h.n,m:a,sp:Math.round(u/60000)})});
-if(items.length&&d.saved!==d.day)d.ask={day:d.day,free:d.free,items:items};
+d.ask=null;
 d.day=ymd(0);d.cp={};d.cd={};d.al={};d.t={};d.dn={};d.free=0;d.sel='';d.sort='';save()}
 return d}
 function dbkSun(){var d=dbk(),n=new Date(),T=16,nowH=Math.max(0,Math.min(T,n.getHours()+n.getMinutes()/60-6));
