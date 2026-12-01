@@ -1069,6 +1069,10 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 /* upkeep: col 1 = group, col 2 = its chores */
 .vsrw{margin-top:6px}.vsr{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start;padding:7px 0;border-top:1px solid rgba(140,150,190,.28)}.vsr:first-child{border-top:0}
 .vsr .vsgt{margin:3px 0 0;max-width:92px}.vsit{display:flex;flex-wrap:wrap;gap:2px 12px;min-width:0}.vsit .vsti{margin:0;line-height:1.6;max-width:100%}
+
+.vsro{margin-left:8px;background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;padding:2px 9px;font:700 10px var(--body);letter-spacing:.06em;text-transform:none;vertical-align:1px}
+.vsrw.ro .vsr{grid-template-columns:30px 92px 1fr}.vsrw.ro .vsit{opacity:.4;pointer-events:none}
+.vsmv{display:flex;flex-direction:column;gap:3px}.vsmv button{width:26px;height:20px;padding:0;border-radius:6px;border:1px solid rgba(140,150,190,.5);background:transparent;color:inherit;font-size:10px;line-height:1}.vsmv button:disabled{opacity:.25}
 </style>
 </head>
 <body>
@@ -1521,8 +1525,10 @@ function vstAgo(d){if(!d)return null;var p=d.split('-'),a=new Date(+p[0],+p[1]-1
 function vstTxt(n){return n===null?'Not yet':n<=0?'Today':n===1?'Yesterday':n<14?n+' days ago':n<60?Math.floor(n/7)+' wks ago':Math.floor(n/30)+' mos ago'}
 function vstShort(n){return n===null?'new':n<=0?'0d':n<14?n+'d':n<60?Math.floor(n/7)+'w':Math.floor(n/30)+'mo'}
 function vstRow(t){var n=vstAgo(t.d),lv=n===null?'n':n>=14?'r':n>=7?'y':'g',ind=n!==null&&/indulge/i.test((t.n||'')+' '+(t.g||'')),ic=ind?'hsl('+Math.round(Math.min(14,Math.max(0,n))/14*135)+',75%,58%)':'';return'<button class="vsti" data-a="vstdone" data-lp="1" data-id="'+t.id+'"><i class="vl'+lv+'"'+(ind?' style="background:'+ic+';box-shadow:0 0 8px '+ic+'"':'')+'></i>'+'<span class="vsn">'+esc(t.n)+'</span><small>'+vstShort(n)+'</small></button>'}
-function vstBody(L){if(!L.length)return'<div class="vstno">No chores yet.</div>';var gn=vstGNames(),gs=gn.concat(['']).filter(function(g){return L.some(function(x){return(x.g||'')===g})});
-return'<div class="vsrw">'+gs.map(function(g){var it=L.filter(function(x){return(x.g||'')===g}),col=g?vstGCol(g):'#8a93b5';return'<div class="vsr"><'+(g?'button data-a="vstgedit" data-g="'+esc(g)+'"':'span')+' class="vsgt" style="background:'+col+'">'+esc((g||'Other').toUpperCase())+'</'+(g?'button':'span')+'><div class="vsit">'+it.map(vstRow).join('')+'</div></div>'}).join('')+'</div>'}
+var VSRO=false;
+function vstGOrd(){var o=S.vsgo||[],all=vstGNames(),r=[];o.forEach(function(g){if(all.indexOf(g)>=0&&r.indexOf(g)<0)r.push(g)});all.forEach(function(g){if(r.indexOf(g)<0)r.push(g)});return r}
+function vstBody(L){if(!L.length)return'<div class="vstno">No chores yet.</div>';var gn=vstGOrd(),gs=gn.concat(['']).filter(function(g){return L.some(function(x){return(x.g||'')===g})});
+return'<div class="vsrw'+(VSRO?' ro':'')+'">'+gs.map(function(g){var it=L.filter(function(x){return(x.g||'')===g}),col=g?vstGCol(g):'#8a93b5';return'<div class="vsr">'+(VSRO&&g?'<span class="vsmv"><button data-a="vsgup" data-g="'+esc(g)+'" aria-label="Move up"'+(gs.indexOf(g)===0?' disabled':'')+'>\u25b2</button><button data-a="vsgdn" data-g="'+esc(g)+'" aria-label="Move down"'+(gs.indexOf(g)>=gs.filter(Boolean).length-1?' disabled':'')+'>\u25bc</button></span>':'')+'<'+(g?'button data-a="vstgedit" data-g="'+esc(g)+'"':'span')+' class="vsgt" style="background:'+col+'">'+esc((g||'Other').toUpperCase())+'</'+(g?'button':'span')+'><div class="vsit">'+it.map(vstRow).join('')+'</div></div>'}).join('')+'</div>'}
 var VSU=null,VST=0,LPF=false,LPT=0;
 function vsToast(m){var o=$('vsTo');if(o)o.remove();var ph=document.querySelector('.phone');if(!ph)return;ph.insertAdjacentHTML('beforeend','<div id="vsTo"><span>'+esc(m)+'</span><button data-a="vstundo">\u21b6 Undo</button></div>');clearTimeout(VST);VST=setTimeout(function(){var q=$('vsTo');if(q)q.remove();VSU=null},6000)}
 document.addEventListener('pointerdown',function(e){LPF=false;clearTimeout(LPT);var b=e.target.closest&&e.target.closest('[data-lp]');if(!b)return;var id=b.dataset.id;LPT=setTimeout(function(){var v=by(S.vst,id);if(v){LPF=true;vstSheet(v)}},520)});
@@ -1530,7 +1536,7 @@ document.addEventListener('pointerdown',function(e){LPF=false;clearTimeout(LPT);
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('[data-lp]'))e.preventDefault()});
 function vstFocus(L){var F=L.filter(function(x){if(/indulge/i.test((x.n||'')+' '+(x.g||'')))return false;var n=vstAgo(x.d);return n===null||n>=10}).sort(function(a,b){var x=vstAgo(a.d),y=vstAgo(b.d);return(y===null?-1:y)-(x===null?-1:x)});if(!F.length)return'';return'<div class="vsfx"><div class="vsfh"><b>FOCUS</b><span>'+F.length+' overdue · tap done · hold edit</span></div><div class="vsfg">'+F.map(function(t){var n=vstAgo(t.d);return'<button class="vsfc" data-a="vstdone" data-lp="1" data-id="'+t.id+'"><b>'+esc(t.n)+'</b><small>'+(n===null?'Never':vstTxt(n).replace(' ago',''))+'</small></button>'}).join('')+'</div></div>'}
 function vstHtml(){var L=(S.vst||[]).slice().sort(function(x,y){var a=vstAgo(x.d),b=vstAgo(y.d);a=a===null?1e9:a;b=b===null?1e9:b;return b-a});
-return'<div class="vsm"><div class="hmh"><b class="hmt">UPKEEP</b><span class="hmk">\u25c6 Routine chores</span></div>'+vstFocus(L)+vstBody(L)+'<button class="vsta" data-a="vstadd">+ Task</button></div>'}
+return'<div class="vsm"><div class="hmh"><b class="hmt">UPKEEP</b><span class="hmk">\u25c6 Routine chores <button class="vsro" data-a="vsro">'+(VSRO?'Done':'Reorder')+'</button></span></div>'+vstFocus(L)+vstBody(L)+'<button class="vsta" data-a="vstadd">+ Task</button></div>'}
 function swEl(){var w=S.sw||{};return(w.acc||0)+(w.since?Date.now()-w.since:0)}
 function swFmt(ms){var q=Math.floor(ms/1000),h=Math.floor(q/3600),m=Math.floor(q%3600/60),c=q%60;return(h?h+':'+pad(m):pad(m))+':'+pad(c)}
 function swTower(ms){var fl=Math.floor(ms/300000),cu=fl%12,fr=Math.round((ms%300000)/3000),b='';for(var i=0;i<12;i++)b+='<i class="'+(i<cu?'on':i===cu?'cur':'')+'"'+(i===cu?' style="--p:'+fr+'%"':'')+'></i>';return b}
@@ -3136,7 +3142,7 @@ if(a==='prcx'){S.prob=(S.prob||[]).filter(function(x){return x.id!=id});save();r
 if(a==='chday'){var ev=(S.pl||[]).filter(function(e){return e.d===id}),dt=new Date(id+'T00:00:00'),tt=0,bd='';ev.forEach(function(e){tt+=e.p});
 STATS.forEach(function(k){var l=ev.filter(function(e){return e.s===k});if(!l.length)return;var sm=0;l.forEach(function(e){sm+=e.p});bd+='<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-weight:600;color:'+CHC[k]+'"><span>'+k+'</span><span>+'+sm+'</span></div>'+l.map(function(e){return'<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#cfe3ff;padding:4px 0 0"><span>'+esc(e.t||'')+'</span><span style="color:#8d9bc8">+'+e.p+'</span></div>'}).join('')+'</div>'});
 sheet(dt.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+' \u00b7 +'+tt,ev.length?bd:'<div class="none">No points logged this day.</div>',null);return}
-if(a==='memtog'){memOpen=!memOpen;rToday();return}if(a==='chrng'){chN=+t.dataset.id;rToday();return}if(a==='chopen'){chOpen=!chOpen;rToday();return}if(a==='chtog'){chHide[id]=!chHide[id];rToday();return}if(a==='goinv'){var nb=document.querySelector('nav button[data-s=med]');if(nb)nb.click();return}if(a==='fustog'){fusOpen=!fusOpen;rToday();return}
+if(a==='vsro'){VSRO=!VSRO;rToday();return}if(a==='vsgup'||a==='vsgdn'){var vl=(S.vst||[]),all=vstGOrd(),vis=all.filter(function(g){return vl.some(function(x){return(x.g||'')===g})}),gi=vis.indexOf(t.dataset.g),gj=a==='vsgup'?gi-1:gi+1;if(gi>-1&&gj>=0&&gj<vis.length){var tm=vis[gi];vis[gi]=vis[gj];vis[gj]=tm;S.vsgo=vis.concat(all.filter(function(g){return vis.indexOf(g)<0}));save()}rToday();return}if(a==='memtog'){memOpen=!memOpen;rToday();return}if(a==='chrng'){chN=+t.dataset.id;rToday();return}if(a==='chopen'){chOpen=!chOpen;rToday();return}if(a==='chtog'){chHide[id]=!chHide[id];rToday();return}if(a==='goinv'){var nb=document.querySelector('nav button[data-s=med]');if(nb)nb.click();return}if(a==='fustog'){fusOpen=!fusOpen;rToday();return}
 if(a==='sdtitle'){sdTitleSheet(t.dataset.k);return}
 if(a==='sdtog'){sdOpen[id]=!sdOpen[id];rShadows();return}
 if(a==='sdnew'){sdEntrySheet(null);return}
