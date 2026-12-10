@@ -1131,6 +1131,50 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .twcq{flex:none;min-height:30px;padding:0 10px;border-radius:9px;border:0;background:var(--a,#3df5c0);color:#06202a;font:800 11px var(--body);letter-spacing:.04em;white-space:nowrap}
 #tartarus .twcq{background:#3df5c0;color:#012320;box-shadow:0 0 10px rgba(61,245,192,.4)}
 .moodp #tartarus .twcq{background:var(--k)!important;color:var(--a)!important;box-shadow:none}
+
+/* Heist */
+#heist .hsc{background:#101722;border:1px solid #2a3957;border-radius:22px;padding:12px 10px 12px;margin-top:6px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#heist .hsg{display:block;width:100%;max-width:340px;margin:0 auto;height:auto}
+#heist .hsb{fill:#fff;font:900 40px var(--body)}#heist .hss{fill:#8fa0bd;font:700 11px var(--body);letter-spacing:.14em}
+#heist .hsl{text-align:center;color:#9fb0d6;font:700 13px var(--body);margin-top:-2px}#heist .hsl.ov{color:#ff7a8a}
+#heist .hsw{display:grid;gap:7px;margin-top:12px}
+#heist .hsr{display:flex;align-items:center;gap:8px}
+#heist .hsck{flex:none;width:34px;height:34px;border-radius:11px;border:2px solid currentColor;background:transparent;color:inherit;font:900 17px var(--body);opacity:.75}
+#heist .hsr.dn .hsck{background:#2fcf86;border-color:#2fcf86;color:#052e27;opacity:1}
+#heist .hsnm{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:inherit;text-align:left;font:inherit}
+#heist .hsnm i{width:11px;height:11px;border-radius:3px;flex:none}
+#heist .hsnm b{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#heist .hsnm span{font-weight:800;opacity:.85;flex:none}
+#heist .hsr.dn .hsnm b{text-decoration:line-through;opacity:.5}#heist .hsr.dn .hsnm{opacity:.6}
+#heist .hsbt{display:flex;gap:10px;margin-top:12px}#heist .hsbt .addop{flex:1}
+#heist .hscl{display:block;margin:14px auto 0;color:#ff7a8a;padding:8px 14px}
+.hstm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.moodp #heist .hsc{background:var(--c);border-color:var(--ln);box-shadow:none}.moodp #heist .hsb{fill:var(--k)}.moodp #heist .hss{fill:var(--m)}.moodp #heist .hsl{color:var(--m)}.moodp #heist .hsnm{background:var(--c);border-color:var(--ln);color:var(--k)}.moodp #heist .hsck{color:var(--k)}.moodp #heist .hsl.ov{color:#d6293a}
+
+/* game countdown: quest road + cartridges */
+.gcq{background:linear-gradient(180deg,#2b1b5c 0%,#6a3a8f 55%,#f08a5d 100%);border-radius:22px;padding:12px 10px 10px;border:1px solid rgba(255,255,255,.3);color:#fff}
+.gcp{position:relative;padding-left:28px}.gcp:before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:4px;background:repeating-linear-gradient(180deg,#ffe9a8 0 8px,transparent 8px 14px);border-radius:2px}
+.gcs{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin:0 0 7px;background:rgba(0,0,0,.28);border:0;border-radius:11px;padding:5px 8px 5px 12px;min-height:40px;color:inherit;text-align:left;font:inherit}
+.gcs:before{content:"";position:absolute;left:-26px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#ffe9a8;border:3px solid #2b1b5c}
+.gcs.n{background:#ffe9a8;color:#2b1b5c;box-shadow:0 0 22px rgba(255,233,168,.65)}.gcs.rl{opacity:.65}
+.gcnm{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gcnm small{font:700 10px var(--body);opacity:.7;margin-left:7px;letter-spacing:.06em}
+.gcc{flex:none;width:46px;background:#9aa3b5;border-radius:6px 6px 3px 3px;padding:3px 3px 4px;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.4);text-align:center;color:#12172a;display:block}
+.gcc:before{content:"";position:absolute;left:8px;right:8px;top:-4px;height:4px;background:#6e778a;border-radius:3px 3px 0 0}
+.gclb{display:block;background:#fff;border-radius:3px;padding:3px 1px 2px;border:1.5px solid #12172a}.gclb b{display:block;font:900 17px/1 var(--body)}.gclb small{display:block;font:800 6px var(--body);letter-spacing:.08em}
+.gcc.g{background:#ffd24d;box-shadow:0 5px 0 rgba(0,0,0,.4),0 0 18px rgba(255,210,77,.7);width:52px;animation:gcfl 2.4s ease-in-out infinite}.gcc.g .gclb b{font-size:20px;color:#e5173f}
+.gcc.c2{background:#6fd3ff}.gcc.c3{background:#ff8fb1}.gcc.c4{background:#b79cff}
+@keyframes gcfl{50%{transform:translateY(-4px)}}
+.gcad{display:block;width:100%;margin-top:4px;padding:8px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.6);background:transparent;color:#fff;font:800 13px var(--body)}
+.gctg{display:block;margin:8px auto 4px;background:none;border:0;color:#ffe9a8;font:700 12px var(--body)}
+.gcem{padding:10px 4px;font-weight:700;opacity:.85;font-size:13px}
+
+/* gold-pin game card badge */
+.gcg{flex:none;position:relative;width:38px;height:48px;border-radius:3px 3px 3px 13px;overflow:hidden;text-align:center;color:#fff;background:linear-gradient(160deg,#8a5cff,#ff5da8 60%,#ffb347);padding:8px 2px 0;border:1.5px solid rgba(255,255,255,.6);display:block;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.gcg:before{content:"";position:absolute;left:5px;right:5px;bottom:0;height:7px;background:repeating-linear-gradient(90deg,#f2c14e 0 2px,transparent 2px 4px)}
+.gcg:after{content:"";position:absolute;top:0;right:0;width:7px;height:7px;background:#0b0b10;border-radius:0 0 0 7px}
+.gcg b{display:block;font:900 17px/1 var(--body)}.gcg small{display:block;font:800 6px var(--body);letter-spacing:.1em}
+.gcg.n{box-shadow:0 0 16px rgba(255,210,77,.9),0 3px 0 rgba(0,0,0,.3);border-color:#fff;animation:gcfl 2.4s ease-in-out infinite}
+.gcs{min-height:54px}.gcs.rl .gcg{filter:grayscale(.6)}
 </style>
 </head>
 <body>
@@ -1140,10 +1184,10 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 <section class="screen mid" id="dark"></section>
 <section class="screen" id="journal"></section>
 
-<section class="screen" id="med"></section><section class="screen" id="mood"></section><section class="screen" id="pantry"></section><section class="screen" id="tartarus"></section><section class="screen" id="wtd"></section>
+<section class="screen" id="med"></section><section class="screen" id="mood"></section><section class="screen" id="pantry"></section><section class="screen" id="tartarus"></section><section class="screen" id="wtd"></section><section class="screen" id="heist"></section>
 <section class="screen" id="dbk"></section>
 
-<nav id="nav"><button class="on" data-a="tab" data-s="today">Today</button><button data-a="tab" data-s="dbk">Daybreak</button><button data-a="tab" data-s="wtd">Night Out</button><button data-a="tab" data-s="tartarus">Tartarus</button><button data-a="tab" data-s="med">Invigorate</button><button data-a="tab" data-s="mood">Mood</button></nav>
+<nav id="nav"><button class="on" data-a="tab" data-s="today">Today</button><button data-a="tab" data-s="dbk">Daybreak</button><button data-a="tab" data-s="wtd">Night Out</button><button data-a="tab" data-s="tartarus">Tartarus</button><button data-a="tab" data-s="med">Invigorate</button><button data-a="tab" data-s="mood">Mood</button><button data-a="tab" data-s="heist">Heist</button></nav>
 <div id="sheet"></div>
 </div>
 <script>
@@ -1281,7 +1325,7 @@ function sdConfirm(msg,fn){sheet('Delete?','<p style="margin:4px 0 10px">'+msg+'
 function rTartarus(){var el=$('tartarus');if(!el)return;var L=S.tw||(S.tw=[]);L.forEach(function(t){if(t.arch||t.nf)return;var q=twFrac(t.note);if(!q)return;if(t.m==='p'&&!+t.p){t.p=q[1];t.nf=q[0];save()}else if(t.m==='b'&&q[4]==='f'&&!+t.d){t.t=Math.max(1,Math.round(q[3]));t.d=Math.min(t.t,Math.round(q[2]));t.nf=q[0];save()}});var live=L.filter(function(t){return!t.arch}).map(function(t,i){return{t:t,i:i}}).sort(function(a,b){return twF(b.t)-twF(a.t)||a.i-b.i}).map(function(o){return o.t}),dn=L.filter(function(t){return t.arch}).sort(function(a,b){return(b.at||'').localeCompare(a.at||'')});
 var h='<div class="pnh"><div><div class="disp title twti">Tartarus</div><div class="sub">Climb, block by block</div></div></div>'+twHero(L)+(live.length||magH?live.map(twCard).join(''):'<div class="none" style="margin-top:14px">No towers yet. Add one to start climbing.</div>')+magH+'<div class="twadd"><button class="addop" data-a="twnew">+ New Tower</button><button class="addop" data-a="magstart">+ Magazine</button></div>';
 var mq=magCq();if(dn.length){h+='<button class="tg" style="padding:18px 0 0" data-a="twtog">Conquered ('+dn.length+') '+(twOpen?'\u25b4':'\u25be')+'</button>';if(twOpen)h+=dn.map(function(t){return'<div class="cqr"><b>'+esc(t.n)+'</b><small>'+(t.at?fd(t.at):'')+'</small><button data-a="twedit" data-id="'+t.id+'">Edit</button></div>'}).join('')}h+=mq.h;
-h+=shelfH+mvHtml();el.innerHTML=h}
+h+=gcHtml()+shelfH+mvHtml();el.innerHTML=h}
 function twSplit(n){n=String(n||'');var m=n.match(/^(.*?)\s*\/\s*(\d*\.?\d+)\s*$/);return m?[m[1],m[2]]:[n,'']}
 function twNote(){var c=($('twt')||{value:''}).value.trim(),o=($('twtot')||{value:''}).value.trim();return c?(o?c+'/'+o:c):(o?'/'+o:'')}
 function twSheet(t){var n=!t;t=t||{m:'p',p:0,d:0,t:10,n:'',note:''};
@@ -2059,16 +2103,15 @@ function flSync(){var w=$('flw');if(w){var s=flBtn();if(w.innerHTML!==s)w.innerH
 setInterval(flSync,1000);
 function flDraw(){var c=FL.c;if(!c)return;var x=c.getContext('2d'),W=c.width,H=c.height,L=flData();
 x.fillStyle=L.some(function(i){return i.red})?'#2a0a12':'#0b2024';x.fillRect(0,0,W,H);
-if(!L.length){x.fillStyle='#9fb6e6';x.font='700 30px system-ui';x.textAlign='center';x.fillText('No timer running',W/2,H/2);return}
-var n=L.length,w=W/n;x.textAlign='left';
-L.forEach(function(it,i){var x0=i*w,cx=x0+26,bw=w-52;
-x.fillStyle=it.txt;x.font='900 '+(n>1?88:150)+'px system-ui';x.fillText(it.time,cx,n>1?124:150);
-x.fillStyle=it.col;x.font='800 20px system-ui';x.fillText(it.tag,cx,H-92);
-x.fillStyle='#fff';x.font='700 30px system-ui';x.fillText(it.name.slice(0,n>1?12:26),cx,H-56);
-x.fillStyle='rgba(255,255,255,.16)';x.fillRect(cx,H-34,bw,14);x.fillStyle=it.col;x.fillRect(cx,H-34,bw*it.pct,14);
-if(i>0){x.fillStyle='rgba(255,255,255,.18)';x.fillRect(x0,24,2,H-48)}});
-if(Date.now()-(FL.t0||0)<9000){x.fillStyle='rgba(255,255,255,.75)';x.font='700 18px system-ui';x.textAlign='center';x.fillText('Press Home to float · Back to close',W/2,H-6)}}
-function flOpen(){if(FL.o)return;FL.t0=Date.now();var c=document.createElement('canvas');c.width=640;c.height=360;FL.c=c;flDraw();
+if(!L.length){x.fillStyle='#9fb6e6';x.font='700 34px system-ui';x.textAlign='center';x.fillText('No timer running',W/2,H/2+10);return}
+var n=L.length,w=W/n,hint=Date.now()-(FL.t0||0)<9000;x.textAlign='left';
+L.forEach(function(it,i){var x0=i*w,cx=x0+(n>1?18:30),bw=w-(n>1?36:60),tg=String(it.tag).split(' \u00b7 ').pop(),nm=it.name.slice(0,n>1?9:18);
+x.fillStyle=it.txt;x.font='900 '+(n>1?66:104)+'px system-ui';x.fillText(it.time,cx,n>1?96:112);
+x.font='800 '+(n>1?20:30)+'px system-ui';x.fillStyle=it.col;x.fillText(tg,cx,H-(n>1?36:34));var tw=x.measureText(tg+' ').width;
+x.fillStyle='#fff';x.font='700 '+(n>1?20:30)+'px system-ui';x.fillText(hint&&i===0?'Home to float \u00b7 Back to close':nm,cx+tw,H-(n>1?36:34));
+x.fillStyle='rgba(255,255,255,.16)';x.fillRect(x0,H-8,w,8);x.fillStyle=it.col;x.fillRect(x0,H-8,w*it.pct,8);
+if(i>0){x.fillStyle='rgba(255,255,255,.18)';x.fillRect(x0,16,2,H-40)}})}
+function flOpen(){if(FL.o)return;FL.t0=Date.now();var c=document.createElement('canvas');c.width=568;c.height=200;FL.c=c;flDraw();
 var st=c.captureStream?c.captureStream(15):null;if(!st){sheet('Float unavailable','<p class="none">This browser cannot make a floating video.</p>');return}
 try{var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),ds=ac.createMediaStreamDestination(),os=ac.createOscillator(),g=ac.createGain();g.gain.value=0;os.connect(g);g.connect(ds);os.start();ds.stream.getAudioTracks().forEach(function(t){st.addTrack(t)});FL.ac=ac}catch(e){}
 var v=document.createElement('video');v.srcObject=st;v.playsInline=true;v.setAttribute('playsinline','');v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';FL.v=v;
@@ -2079,7 +2122,37 @@ try{if(v.requestPictureInPicture)v.requestPictureInPicture().catch(function(){})
 FL.iv=setInterval(flDraw,500)}
 function flClose(){clearInterval(FL.iv);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{if(document.pictureInPictureElement)document.exitPictureInPicture()}catch(e){}
 if(FL.v){FL.v.pause();FL.v.srcObject=null}if(FL.o)FL.o.remove();try{FL.ac&&FL.ac.close()}catch(e){}FL.o=FL.v=FL.c=null}
-function render(){rollPlan();rToday();rBonds();rDark();rShelf();rJournal();rDiet();rMed();rMood();rPantry();rTartarus();rWtd();rDbk();pnApply();mvFitAll();if(detail)rDetail();if(plOpen)rPlanner();if(cpOpen)rComp();if(glOpen)rGlance();save()}
+
+/* ===== Heist: daily work-hours pie ===== */
+var HSC=['#7cf2c1','#5ac8ff','#ffd36b','#ff8fb1','#b79cff','#ff9d6b','#9bf06b','#6be6ff'];
+function hsD(){var h=S.hs||(S.hs={});if(!h.items)h.items=[];if(!h.bud)h.bud=300;return h}
+function hsHM(m){m=Math.max(0,Math.round(m));var a=Math.floor(m/60),b=m%60;return a&&b?a+'h '+b+'m':a?a+'h':b+'m'}
+function hsPt(cx,cy,r,a){return[+(cx+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)]}
+function hsArc(cx,cy,r0,r1,a0,a1){var l=a1-a0>Math.PI?1:0,p=hsPt(cx,cy,r1,a0),q=hsPt(cx,cy,r1,a1),u=hsPt(cx,cy,r0,a1),v=hsPt(cx,cy,r0,a0);return'M'+p+'A'+r1+' '+r1+' 0 '+l+' 1 '+q+'L'+u+'A'+r0+' '+r0+' 0 '+l+' 0 '+v+'Z'}
+function hsFind(id){var L=hsD().items;for(var i=0;i<L.length;i++)if(String(L[i].id)===String(id))return L[i]}
+function rHeist(){var el=$('heist');if(!el)return;var H=hsD(),L=H.items,used=L.reduce(function(a,t){return a+(+t.m||0)},0),tot=Math.max(H.bud,used),left=H.bud-used,over=left<0,dn=L.filter(function(t){return t.d}).length;
+var a=Math.PI,g='';L.forEach(function(t,i){var d=(+t.m||0)/tot*Math.PI;if(d<=0)return;g+='<path d="'+hsArc(160,172,98,148,a+.012,Math.max(a+.02,a+d-.012))+'" fill="'+HSC[i%HSC.length]+'"'+(t.d?' opacity=".32"':'')+'/>';a+=d});
+if(!over&&a<Math.PI*2-.02)g+='<path d="'+hsArc(160,172,98,148,a+.012,Math.PI*2-.012)+'" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 5"/>';
+if(over){var bp=hsPt(160,172,156,Math.PI+H.bud/tot*Math.PI),bq=hsPt(160,172,92,Math.PI+H.bud/tot*Math.PI);g+='<line x1="'+bp[0]+'" y1="'+bp[1]+'" x2="'+bq[0]+'" y2="'+bq[1]+'" stroke="#ff4d5e" stroke-width="3"/>'}
+var svg='<svg class="hsg" viewBox="0 0 320 196">'+g+'<text x="160" y="150" text-anchor="middle" class="hsb">'+hsHM(used)+'</text><text x="160" y="172" text-anchor="middle" class="hss">PLANNED OF '+hsHM(H.bud).toUpperCase()+'</text></svg>';
+var rows=L.length?L.map(function(t,i){return'<div class="hsr'+(t.d?' dn':'')+'"><button class="hsck" data-a="hsdone" data-id="'+t.id+'" aria-label="Mark done">'+(t.d?'\u2713':'')+'</button><button class="hsnm" data-a="hsedit" data-id="'+t.id+'"><i style="background:'+HSC[i%HSC.length]+'"></i><b>'+esc(t.n)+'</b><span>'+hsHM(t.m)+'</span></button></div>'}).join(''):'<div class="none" style="margin:8px 0">No tasks yet. Add one and give it a time.</div>';
+el.innerHTML='<div class="pnh"><div><div class="disp title">Heist</div><div class="sub">'+(L.length?dn+' of '+L.length+' done':'Plan the score')+'</div></div></div><div class="hsc">'+svg+'<div class="hsl'+(over?' ov':'')+'">'+(over?'Over by '+hsHM(-left):hsHM(left)+' unused')+'</div></div><div class="hsw">'+rows+'</div><div class="hsbt"><button class="addop" data-a="hsadd">+ Add task</button><button class="addop" data-a="hsbud">Budget</button></div>'+(L.length?'<button class="tg hscl" data-a="hsclr">Clear all</button>':'')}
+function hsSheet(t){var n=!t;t=t||{n:'',m:60};var hh=Math.floor(t.m/60),mm=t.m%60;sheet(n?'Add task':'Edit task','<label for="hsn" style="margin-top:0">Task</label><input id="hsn" maxlength="60" placeholder="e.g. Deep work" value="'+esc(t.n)+'"><div class="hstm"><div><label for="hsh">Hours</label><input id="hsh" type="number" inputmode="numeric" min="0" max="12" value="'+hh+'"></div><div><label for="hsm">Minutes</label><input id="hsm" type="number" inputmode="numeric" min="0" max="59" step="5" value="'+mm+'"></div></div>'+(n?'':'<button class="tg" style="padding:12px 0 0;color:#ff7a8a" data-a="hsdel" data-id="'+t.id+'">Delete task</button>'),n?'Add':'Save',function(){var nm=$('hsn').value.trim(),m=Math.max(0,Math.min(12,+$('hsh').value||0))*60+Math.max(0,Math.min(59,+$('hsm').value||0));if(!nm||m<=0)return false;if(n)hsD().items.push({id:Date.now().toString(36)+Math.floor(Math.random()*99),n:nm,m:m,d:0});else{t.n=nm;t.m=m}save()})}
+function hsBudSheet(){var b=hsD().bud;sheet('Work budget','<p style="margin:2px 0 8px;opacity:.75">How many hours do you want to work?</p><div class="hstm"><div><label for="hbh" style="margin-top:0">Hours</label><input id="hbh" type="number" inputmode="numeric" min="0" max="16" value="'+Math.floor(b/60)+'"></div><div><label for="hbm" style="margin-top:0">Minutes</label><input id="hbm" type="number" inputmode="numeric" min="0" max="59" step="5" value="'+b%60+'"></div></div>','Save',function(){var m=Math.max(0,Math.min(16,+$('hbh').value||0))*60+Math.max(0,Math.min(59,+$('hbm').value||0));if(m<=0)return false;hsD().bud=m;save()})}
+
+/* ===== Game countdown (Tartarus) ===== */
+var GCO=false,GCC=['','c2','c3','c4'];
+function gcL(){return S.gc||(S.gc=[])}
+function gcDays(d){var a=new Date(),t=new Date(a.getFullYear(),a.getMonth(),a.getDate()),p=String(d).split('-'),e=new Date(+p[0],+p[1]-1,+p[2]);return Math.round((e-t)/864e5)}
+function gcFD(d){var p=String(d).split('-');var t=new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString([],{month:'short',day:'numeric'}).toUpperCase();return +p[0]!==new Date().getFullYear()?t+' \u2019'+String(p[0]).slice(2):t}
+function gcRow(g,i,rel){var n=g.days,cc=rel?'c4':i===0?'g':GCC[1+(i-1)%3],lab=n===0?'<b>\u2605</b><small>TODAY</small>':rel?'<b>'+(-n)+'</b><small>AGO</small>':'<b>'+n+'</b><small>'+(n===1?'DAY':'DAYS')+'</small>';
+return'<button class="gcs'+(!rel&&i===0?' n':'')+(rel?' rl':'')+'" data-a="gcedit" data-id="'+g.id+'"><span class="gcnm">'+esc(g.n)+'<small>'+gcFD(g.d)+'</small></span><span class="gcg'+(!rel&&i===0?' n':'')+'">'+lab+'</span></button>'}
+function gcHtml(){var L=gcL().map(function(g){return{id:g.id,n:g.n,d:g.d,days:gcDays(g.d)}}),up=L.filter(function(g){return g.days>=0}).sort(function(a,b){return a.days-b.days||a.n.localeCompare(b.n)}),rl=L.filter(function(g){return g.days<0}).sort(function(a,b){return b.days-a.days});
+var h='<div class="sec" style="margin:26px 0 8px"><h3>GAME COUNTDOWN</h3></div><div class="gcq"><div class="gcp">'+(up.length?up.map(function(g,i){return gcRow(g,i,0)}).join(''):'<div class="gcem">No games on the radar. Add one to start the countdown.</div>')+'</div><button class="gcad" data-a="gcadd">+ Add game</button>';
+if(rl.length)h+='<button class="gctg" data-a="gctog">Released ('+rl.length+') '+(GCO?'\u25b4':'\u25be')+'</button>'+(GCO?'<div class="gcp">'+rl.map(function(g){return gcRow(g,0,1)}).join('')+'</div>':'');
+return h+'</div>'}
+function gcSheet(g){var n=!g;g=g||{n:'',d:''};sheet(n?'Add game':'Edit game','<label for="gcn" style="margin-top:0">Game</label><input id="gcn" maxlength="60" placeholder="e.g. Starfall Odyssey" value="'+esc(g.n)+'"><label for="gcd">Release date</label><input id="gcd" type="date" value="'+esc(g.d)+'">'+(n?'':'<button class="tg" style="padding:12px 0 0;color:#ff7a8a" data-a="gcdel" data-id="'+g.id+'">Delete game</button>'),n?'Add':'Save',function(){var nm=$('gcn').value.trim(),d=$('gcd').value;if(!nm||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;if(n)gcL().push({id:Date.now().toString(36)+Math.floor(Math.random()*99),n:nm,d:d});else{g.n=nm;g.d=d}save()})}
+function render(){rollPlan();rToday();rBonds();rDark();rShelf();rJournal();rDiet();rMed();rMood();rHeist();rPantry();rTartarus();rWtd();rDbk();pnApply();mvFitAll();if(detail)rDetail();if(plOpen)rPlanner();if(cpOpen)rComp();if(glOpen)rGlance();save()}
 
 function sheet(title,body,ok,onOk){var s=$('sheet');s.innerHTML='<div class="panel"><h4>'+title+'</h4>'+body+(ok?'<div class="btns"><button class="btn" data-a="cancel">Cancel</button><button class="btn p" data-a="ok">'+ok+'</button></div>':'<div class="btns"><button class="btn" data-a="cancel">Close</button></div>')+'</div>';s.classList.add('on');s.classList.toggle('kb',[].some.call(s.querySelectorAll('input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=date]):not([type=time]),textarea'),function(x){return x.offsetParent!==null}));s._ok=onOk;var f=s.querySelector('input,select,textarea');}
 document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))setTimeout(function(){try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},300)});
@@ -3266,7 +3339,7 @@ if(a==='pnsecdel'){var sc1=pnSec(id);if(!sc1)return;sheet('Delete section?','<p 
 if(a==='pnadd'){pnItemSheet(id,null);return}
 if(a==='pnedit'){var sc2=pnSec(t.dataset.s);if(sc2){var it2=sc2.items.filter(function(x){return x.id===id})[0];if(it2)pnItemSheet(sc2.id,it2)}return}
 if(a==='pnitdel'){var sc3=pnSec(t.dataset.s);if(sc3)sc3.items=sc3.items.filter(function(x){return x.id!==id});closeSheet();render();return}
-if(a==='tab'){tab=t.dataset.s;['today','bonds','dark','journal','med','mood','pantry','tartarus','wtd','dbk'].forEach(function(x){$(x).classList.toggle('on',x===tab)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b===t)});$('phone').classList.toggle('dark-hour',tab==='dark');$('phone').classList.toggle('med',tab==='med');$('phone').classList.toggle('pantry',tab==='pantry');pnApply();mvFitAll();return}
+if(a==='tab'){tab=t.dataset.s;['today','bonds','dark','journal','med','mood','pantry','tartarus','wtd','dbk','heist'].forEach(function(x){$(x).classList.toggle('on',x===tab)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b===t)});$('phone').classList.toggle('dark-hour',tab==='dark');$('phone').classList.toggle('med',tab==='med');$('phone').classList.toggle('pantry',tab==='pantry');pnApply();mvFitAll();return}
 if(a==='fab'){composeAct();return}
 if(a==='tcomp'){composeTask(false);return}if(a==='tquick'){composeTask(true);return}
 if(a==='cpopen'){cpOpen=true;cpMode='list';cpItem=null;rComp();return}
@@ -3354,7 +3427,7 @@ if(a==='dktog'){if(t.dataset.k==='t')S.dkt=!S.dkt;else S.dkd=!S.dkd;save();rShad
 if(a==='rwtog'){S.rwo=!S.rwo;save();rToday();return}
 if(a==='rwretry'){if(!rwBusy[rwLoc()[0]]){delete rwData[rwLoc()[0]];rToday()}return}
 if(a==='rwl'){S.rwl=t.dataset.k;if(rwData[t.dataset.k]&&rwData[t.dataset.k].err)delete rwData[t.dataset.k];save();rToday();return}
-if(a==='twnew'){twSheet(null);return}
+if(a==='gcadd'){gcSheet(null);return}if(a==='gcedit'){var gg=gcL().filter(function(x){return String(x.id)===String(id)})[0];if(gg)gcSheet(gg);return}if(a==='gctog'){GCO=!GCO;rTartarus();return}if(a==='gcdel'){S.gc=gcL().filter(function(x){return String(x.id)!==String(id)});save();closeSheet();render();return}if(a==='hsadd'){hsSheet(null);return}if(a==='hsedit'){var ht=hsFind(id);if(ht)hsSheet(ht);return}if(a==='hsdone'){var hd=hsFind(id);if(hd){hd.d=hd.d?0:1;save();rHeist()}return}if(a==='hsbud'){hsBudSheet();return}if(a==='hsdel'){hsD().items=hsD().items.filter(function(x){return String(x.id)!==String(id)});save();closeSheet();render();return}if(a==='hsclr'){sheet('Clear all tasks?','<p style="margin:4px 0 10px">This removes every task from Heist, done or not. Your budget stays. It cannot be undone.</p>','Clear all',function(){hsD().items=[];save()});return}if(a==='twnew'){twSheet(null);return}
 if(a==='twedit'){var tw=by(S.tw,id);if(tw)twSheet(tw);return}
 if(a==='twtog'){twOpen=!twOpen;rTartarus();return}
 if(a==='twup'||a==='twdn'){var tx=by(S.tw,id);if(tx){var sg=a==='twup'?1:-1;if(tx.m==='b')tx.d=Math.min(+tx.t||1,Math.max(0,(+tx.d||0)+sg));else tx.p=Math.min(100,Math.max(0,(+tx.p||0)+5*sg));save()}rTartarus();return}
