@@ -1189,6 +1189,13 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .op.opx{gap:9px;padding:6px 8px 6px 6px;margin-bottom:6px;background:rgba(18,184,154,.13);border-radius:14px}.op.opx b{flex:none;width:auto;min-width:44px;height:40px;padding:0 5px;border-radius:11px;background:#06302b;color:#3ff0c0;display:grid;place-items:center;font:900 22px var(--body);font-style:normal;letter-spacing:0;text-align:center}.op.opx b.d3{font-size:18px}
 .op.opx.late b{background:#7a2a1f;color:#ffd0c4}.op.opx>div{flex:1;min-width:0}.op.opx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:800;font-size:14px;line-height:1.15;overflow-wrap:anywhere}.op.opx i.due{font-size:11px;font-weight:700;margin-top:2px}
 .op.opx{background:none}.op.opx b,.op.opx.late b{color:#fff}.op.opx b{background:linear-gradient(135deg,#19c6a0,#3b82f6)}.op.opx.late b{background:linear-gradient(135deg,#ff8a3d,#ff4d7a)}.op.opx.late i.due{color:#f0506e;font-weight:800}
+.vsfx{border:0;background:#fff3e6;box-shadow:none;border-radius:20px}.vsfh b{color:#3a2412}.vsfh span{color:#8a5a3a}
+.vsfc.um,.vsfc.uw{border:0;color:#2a0f1a;padding:11px 12px}.vsfc.um{background:linear-gradient(135deg,#ff7a8a,#ff4d7a);color:#fff}.vsfc.uw{background:linear-gradient(135deg,#ffd36b,#ff9a4d)}
+.vsfc.um b{color:#fff}.vsfc.uw b{color:#2a0f1a}.vsfc.um small{color:#fff}.vsfc.uw small{color:#2a0f1a}.vsfc.um.sel,.vsfc.uw.sel{outline:3px solid #3a2412;outline-offset:1px;background-clip:padding-box}
+.vsfx .vscf{background:#ffe2c2;border-color:#e0914a;color:#3a2412}.vsfx .vscf button{color:#3a2412;opacity:1}.vsfx .vscf button.ok{color:#052e27}
+.vsfx{background:linear-gradient(135deg,#ffb36b,#ff6f91 55%,#b05cff)}.vsfh b{color:#3a0f3d}.vsfh span{color:rgba(58,15,61,.85)}
+.vsfc.um,.vsfc.uw{background:rgba(255,246,236,.95);color:#3a0f3d}.vsfc.um b,.vsfc.uw b{color:#3a0f3d}.vsfc.um small,.vsfc.uw small{color:#c2305d}.vsfc.um.sel,.vsfc.uw.sel{outline:3px solid #3a0f3d;outline-offset:1px;background:#fff}
+.vsfx .vscf{background:rgba(255,246,236,.95);border-color:#3a0f3d55;color:#3a0f3d}
 </style>
 </head>
 <body>
@@ -1652,7 +1659,7 @@ document.addEventListener('pointerdown',function(e){LPF=false;clearTimeout(LPT);
 ['pointerup','pointercancel','pointermove'].forEach(function(ev){document.addEventListener(ev,function(e){if(ev==='pointermove'&&Math.abs(e.movementX||0)+Math.abs(e.movementY||0)<3)return;clearTimeout(LPT)})});
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('[data-lp]'))e.preventDefault()});
 function vstInFocus(x){if(/indulge/i.test((x.n||'')+' '+(x.g||'')))return false;var n=vstAgo(x.d);return n===null||n>=10}
-function vstFocus(L){var F=L.filter(vstInFocus).sort(function(a,b){var x=vstAgo(a.d),y=vstAgo(b.d);return(y===null?-1:y)-(x===null?-1:x)});if(!F.length)return'';return'<div class="vsfx"><div class="vsfh"><b>FOCUS</b><span>'+F.length+' overdue · tap done · hold edit</span></div><div class="vsfg">'+F.map(function(t){var n=vstAgo(t.d);return'<button class="vsfc'+(String(t.id)===String(VSSEL)?' sel':'')+'" data-a="vstdone" data-lp="1" data-id="'+t.id+'"><b>'+esc(t.n)+'</b><small>'+(n===null?'Never':vstTxt(n).replace(' ago',''))+'</small></button>'}).join('')+(function(){var q=vsSelT(F);return q?vscf(q):''})()+'</div></div>'}
+function vstFocus(L){var F=L.filter(vstInFocus).sort(function(a,b){var x=vstAgo(a.d),y=vstAgo(b.d);return(y===null?-1:y)-(x===null?-1:x)});if(!F.length)return'';return'<div class="vsfx"><div class="vsfh"><b>FOCUS</b><span>'+F.length+' overdue · tap done · hold edit</span></div><div class="vsfg">'+F.map(function(t){var n=vstAgo(t.d);return'<button class="vsfc'+(n===null||n>=60?' um':' uw')+(String(t.id)===String(VSSEL)?' sel':'')+'" data-a="vstdone" data-lp="1" data-id="'+t.id+'"><b>'+esc(t.n)+'</b><small>'+(n===null?'Never':vstTxt(n).replace(' ago',''))+'</small></button>'}).join('')+(function(){var q=vsSelT(F);return q?vscf(q):''})()+'</div></div>'}
 function vstHtml(){var L=(S.vst||[]).slice().sort(function(x,y){var a=vstAgo(x.d),b=vstAgo(y.d);a=a===null?1e9:a;b=b===null?1e9:b;return b-a});
 return'<div class="vsm"><div class="hmh"><b class="hmt">UPKEEP</b><span class="hmk">\u25c6 Routine chores <button class="vsro" data-a="vsro">'+(VSRO?'Done':'Reorder')+'</button></span></div>'+vstFocus(L)+vstBody(L)+'<button class="vsta" data-a="vstadd">+ Task</button></div>'}
 function swEl(){var w=S.sw||{};return(w.acc||0)+(w.since?Date.now()-w.since:0)}
