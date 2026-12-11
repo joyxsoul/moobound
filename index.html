@@ -1196,6 +1196,22 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .vsfx{background:linear-gradient(135deg,#ffb36b,#ff6f91 55%,#b05cff)}.vsfh b{color:#3a0f3d}.vsfh span{color:rgba(58,15,61,.85)}
 .vsfc.um,.vsfc.uw{background:rgba(255,246,236,.95);color:#3a0f3d}.vsfc.um b,.vsfc.uw b{color:#3a0f3d}.vsfc.um small,.vsfc.uw small{color:#c2305d}.vsfc.um.sel,.vsfc.uw.sel{outline:3px solid #3a0f3d;outline-offset:1px;background:#fff}
 .vsfx .vscf{background:rgba(255,246,236,.95);border-color:#3a0f3d55;color:#3a0f3d}
+
+.pcx{--g:#3a4cff;--p:#e0307a;--o:#f07a10;background:linear-gradient(135deg,#b8f27b,#2fd9a8 50%,#2a9df4);border-radius:22px;padding:12px;margin:10px 0 12px;color:#06352c}
+.pch{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px}.pch b{font:900 15px var(--body);letter-spacing:.2em}.pch span{font:800 12px var(--body)}.pch button{background:none;border:0;color:inherit;font:900 18px var(--body);padding:0 8px;line-height:1}
+.pcm{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:8px;text-align:center}.pcm i{font:800 8px var(--body);opacity:.55;font-style:normal;padding-bottom:2px}
+.pcc{border:0;border-radius:9px;background:rgba(255,255,255,.85);color:#06352c;padding:5px 0 3px;font:800 12px var(--body);min-height:36px}.pcc.e{visibility:hidden}.pcc.t{background:#06352c;color:#b8ffe6}.pcc.sel{outline:2.5px solid #e0307a}
+.pcc u{display:flex;gap:2px;justify-content:center;margin-top:3px;text-decoration:none;height:5px}.pcc u s{width:5px;height:5px;border-radius:50%;display:block}.pcc u s.g{background:var(--g)}.pcc u s.p{background:var(--p)}.pcc u s.o{background:var(--o)}.pcc.t u s.g{background:#8fa3ff}.pcc.t u s.p{background:#ff7fb5}.pcc.t u s.o{background:#ffb066}
+.pcdh{font:900 11px var(--body);letter-spacing:.14em;margin:8px 2px 5px;display:flex;justify-content:space-between}.pcdh span{opacity:.65}
+.pcms{display:block;width:100%;margin:0 0 6px;border:0;border-radius:11px;background:rgba(224,48,122,.14);color:#a3144f;font:800 12px var(--body);padding:7px}
+.pcr{display:flex;align-items:center;gap:8px;background:rgba(255,246,236,.95);border-radius:13px;padding:8px 9px;margin-bottom:6px;min-width:0;color:#06352c}
+.pck{flex:none;width:26px;height:26px;border-radius:8px;border:2.5px solid #06352c;background:none;color:#06352c;display:grid;place-items:center;font:900 14px var(--body);padding:0}.pck.g{border-color:#3a4cff;color:#3a4cff;pointer-events:none}.pcr.dn .pck{background:#2fcf86;border-color:#2fcf86;color:#052e27}
+.pcr>div,.pcn{flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;padding:0;font:inherit}.pcr b{display:block;font:800 14px/1.15 var(--body)}.pcr small{display:block;font:700 10.5px var(--body);opacity:.65;margin-top:1px}.pcr small.late{color:#c2305d;opacity:1;font-weight:800}
+.pcr.dn{opacity:.7}.pcr.dn b{text-decoration:line-through}
+.pcb{flex:none;font:800 11px var(--body);background:none;color:#06352c;border:1.5px solid #06352c;border-radius:9px;padding:5px 8px}.pcb.un{background:#2fcf86;border-color:#2fcf86;color:#052e27;font-weight:900}.pcb.rm{color:#d63a5c;border-color:#d63a5c}
+.pct{flex:none;font:800 9px var(--body);letter-spacing:.06em;padding:3px 7px;border-radius:8px;color:#fff}
+.pcno{padding:12px 6px;text-align:center;font:700 12px var(--body);opacity:.7}
+.pcad{display:flex;gap:6px;margin-top:2px}.pcad button{flex:1;border:0;border-radius:12px;padding:10px 4px;font:900 12px var(--body);background:#06352c;color:#b8ffe6}
 </style>
 </head>
 <body>
@@ -1574,7 +1590,7 @@ h+='</div></div>'});
 var hTT=h;h=hM1;var hOF=ofHtml();
 if(!TDHIDE)h+='<div class="btnrow"><button class="addop" data-a="glopen">Compendium</button></div>';
 var hM2=h;h='';h+=sqHtml();
-h=hM1+vstHtml()+hM2.slice(hM1.length);
+h=hM1+pcHtml()+vstHtml()+hM2.slice(hM1.length);
 $('today').innerHTML=h+cofHtml()+rtHtml()+fusHtml()+memHtml()}
 
 var TDHIDE=true,tdArch=false,qdT='',qdS='Knowledge',qdOpen=false,stOpen=false,sqOpen=false;
@@ -2161,6 +2177,25 @@ el.innerHTML='<div class="pnh"><div><div class="disp title">Heist</div><div clas
 function hsSheet(t){var n=!t;t=t||{n:'',m:60};var hh=Math.floor(t.m/60),mm=t.m%60;sheet(n?'Add task':'Edit task','<label for="hsn" style="margin-top:0">Task</label><input id="hsn" maxlength="60" placeholder="e.g. Deep work" value="'+esc(t.n)+'"><div class="hstm"><div><label for="hsh">Hours</label><input id="hsh" type="number" inputmode="numeric" min="0" max="12" value="'+hh+'"></div><div><label for="hsm">Minutes</label><input id="hsm" type="number" inputmode="numeric" min="0" max="59" step="5" value="'+mm+'"></div></div>'+(n?'':'<button class="tg" style="padding:12px 0 0;color:#ff7a8a" data-a="hsdel" data-id="'+t.id+'">Delete task</button>'),n?'Add':'Save',function(){var nm=$('hsn').value.trim(),m=Math.max(0,Math.min(12,+$('hsh').value||0))*60+Math.max(0,Math.min(59,+$('hsm').value||0));if(!nm||m<=0)return false;if(n)hsD().items.push({id:Date.now().toString(36)+Math.floor(Math.random()*99),n:nm,m:m,d:0});else{t.n=nm;t.m=m}save()})}
 function hsBudSheet(){var b=hsD().bud;sheet('Work budget','<p style="margin:2px 0 8px;opacity:.75">How many hours do you want to work?</p><div class="hstm"><div><label for="hbh" style="margin-top:0">Hours</label><input id="hbh" type="number" inputmode="numeric" min="0" max="16" value="'+Math.floor(b/60)+'"></div><div><label for="hbm" style="margin-top:0">Minutes</label><input id="hbm" type="number" inputmode="numeric" min="0" max="59" step="5" value="'+b%60+'"></div></div>','Save',function(){var m=Math.max(0,Math.min(16,+$('hbh').value||0))*60+Math.max(0,Math.min(59,+$('hbm').value||0));if(m<=0)return false;hsD().bud=m;save()})}
 
+
+/* ===== Plan card (above Upkeep): starred classes + Indulge/Cook plans ===== */
+var PCSEL='',PCMO=0;
+function pcD(){var o=S.pc||(S.pc={});o.items=o.items||[];o.cx=o.cx||{};return o}
+function pcCls(dow){var N=nto(),P=pcD(),out=[];NTO_SCH.forEach(function(x){if(x[0]!==dow||!N.hi['gym:'+x[2]]||P.cx[x[2]])return;var c=NTO_CL.filter(function(y){return y[0]===x[2]})[0];if(c)out.push({g:1,cid:x[2],n:c[1],t:x[1]})});out.sort(function(a,b){return a.t<b.t?-1:1});return out}
+function pcOn(d){var P=pcD();return pcCls(ntoD(d).getDay()).concat(P.items.filter(function(i){return i.d===d}))}
+function pcSet(d){var a=pcOn(d),k={};a.forEach(function(i){k[i.g?'g':i.k]=1});return Object.keys(k)}
+function pcRow(i){if(i.g)return'<div class="pcr"><span class="pck g">★</span><div><b>'+esc(i.n)+' '+ntoT(i.t,1)+'</b><small>↻ Every '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][ntoD(PCSEL).getDay()]+' · Muscle Mania</small></div><button class="pcb rm" data-a="pcrm" data-id="'+i.cid+'">Remove</button><span class="pct" style="background:#5a6cff">MUSCLE</span></div>';
+var late=!i.done&&i.d<ymd(0),c=i.k==='p'?'#e0307a':'#d96a00';return'<div class="pcr'+(i.done?' dn':'')+'"><button class="pck" data-a="pcdn" data-id="'+i.id+'" aria-label="'+(i.done?'Undo done':'Mark done')+'">'+(i.done?'✓':'')+'</button><button class="pcn" data-a="pcedit" data-id="'+i.id+'"><b>'+esc(i.n)+'</b><small'+(late?' class="late"':'')+'>'+(late?'Missed '+fd(i.d):esc(i.note||(i.k==='p'?'Indulge':'Cook')))+'</small></button>'+(i.done?'<button class="pcb un" data-a="pcdn" data-id="'+i.id+'">↶ Undo</button>':'<button class="pcb mv" data-a="pcmv" data-id="'+i.id+'">'+(late?'Move':'↻')+'</button>')+'<span class="pct" style="background:'+c+'">'+(i.k==='p'?'INDULGE':'COOK')+'</span></div>'}
+function pcHtml(){var P=pcD(),t0=ymd(0);if(!PCSEL)PCSEL=t0;var n=new Date(),b=new Date(n.getFullYear(),n.getMonth()+PCMO,1),y=b.getFullYear(),m=b.getMonth(),dim=new Date(y,m+1,0).getDate(),sw=b.getDay();
+var g='';['S','M','T','W','T','F','S'].forEach(function(x){g+='<i>'+x+'</i>'});for(var q=0;q<sw;q++)g+='<div class="pcc e"></div>';
+for(var d=1;d<=dim;d++){var k=y+'-'+pad(m+1)+'-'+pad(d);g+='<button class="pcc'+(k===t0?' t':'')+(k===PCSEL?' sel':'')+'" data-a="pcday" data-d="'+k+'">'+d+'<u>'+pcSet(k).map(function(c){return'<s class="'+c+'"></s>'}).join('')+'</u></button>'}
+var L=pcOn(PCSEL).slice().sort(function(a,b){return(a.g?0:1)-(b.g?0:1)}),dn=L.filter(function(i){return !i.g&&i.done}).length,tot=L.filter(function(i){return !i.g}).length;
+var ms=P.items.filter(function(i){return !i.done&&i.d<t0}).sort(function(a,b){return a.d<b.d?-1:1}),lab=ntoD(PCSEL).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
+return'<div class="pcx"><div class="pch"><b>PLAN</b><span><button data-a="pcprev" aria-label="Previous month">‹</button> '+b.toLocaleDateString([],{month:'long',year:y!==n.getFullYear()?'numeric':undefined})+' <button data-a="pcnext" aria-label="Next month">›</button></span></div><div class="pcm">'+g+'</div>'
++(ms.length?'<button class="pcms" data-a="pcday" data-d="'+ms[0].d+'">'+ms.length+' missed · tap to review ›</button>':'')
++'<div class="pcdh">'+lab+(PCSEL===t0?' · TODAY':'')+'<span>'+(tot?dn+' of '+tot+' done':'')+'</span></div>'+(L.length?L.map(pcRow).join(''):'<div class="pcno">Nothing planned. Add something below, or star a class in Muscle Mania.</div>')+'<div class="pcad"><button data-a="pcadd" data-k="p">+ Indulge</button><button data-a="pcadd" data-k="o">+ Cook</button></div></div>'}
+function pcSheet(k,it){var n=!it;it=it||{n:'',d:PCSEL||ymd(0),note:'',k:k};sheet(n?(k==='p'?'Plan an indulgence':'Plan a meal'):'Edit plan','<label for="pcn" style="margin-top:0">'+(it.k==='p'?'What to indulge in':'What to cook')+'</label><input id="pcn" maxlength="60" placeholder="'+(it.k==='p'?'e.g. Sushi night':'e.g. Mushroom risotto')+'" value="'+esc(it.n)+'"><label for="pcd">Day</label><input id="pcd" type="date" value="'+esc(it.d)+'"><label for="pcno">Note (optional)</label><input id="pcno" maxlength="80" value="'+esc(it.note||'')+'">'+(n?'':'<button class="tg" style="padding:12px 0 0;color:#ff7a8a" data-a="pcdel" data-id="'+it.id+'">Delete</button>'),n?'Add':'Save',function(){var nm=$('pcn').value.trim(),d=$('pcd').value;if(!nm||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;if(n){pcD().items.push({id:Date.now().toString(36)+Math.floor(Math.random()*99),k:it.k,n:nm,d:d,note:$('pcno').value.trim(),done:0})}else{it.n=nm;it.d=d;it.note=$('pcno').value.trim()}PCSEL=d;save()})}
+function pcFind(id){return pcD().items.filter(function(i){return String(i.id)===String(id)})[0]}
 /* ===== Game countdown (Tartarus) ===== */
 var GCO=false,GCC=['','c2','c3','c4'];
 function gcL(){return S.gc||(S.gc=[])}
@@ -3322,6 +3357,14 @@ if(a==='vstgedit'){vstGSheet(t.dataset.g);return}
 if(a==='vstgdel'){var g0=t.dataset.g;S.vst.forEach(function(x){if(x.g===g0)x.g=''});save();closeSheet();rToday();return}
 if(a==='vstedit'){var vt=by(S.vst,id);if(vt)vstSheet(vt);return}
 if(a==='vsttoday'){$('vsd').value=ymd(0);return}
+if(a==='pcday'){PCSEL=t.dataset.d;var dq=ntoD(PCSEL),nw=new Date();PCMO=(dq.getFullYear()-nw.getFullYear())*12+dq.getMonth()-nw.getMonth();rToday();return}
+if(a==='pcprev'||a==='pcnext'){PCMO+=a==='pcnext'?1:-1;rToday();return}
+if(a==='pcadd'){pcSheet(t.dataset.k);return}
+if(a==='pcedit'){var pi=pcFind(id);if(pi)pcSheet(pi.k,pi);return}
+if(a==='pcdn'){var pd=pcFind(t.dataset.id||id);if(pd){pd.done=pd.done?0:1;save();rToday()}return}
+if(a==='pcmv'){var pm=pcFind(t.dataset.id||id);if(pm)sheet('Reschedule','<p style="margin:2px 0 8px;opacity:.8">'+esc(pm.n)+'</p><label for="pcmd" style="margin-top:0">New day</label><input id="pcmd" type="date" value="'+(pm.d<ymd(0)?ymd(0):pm.d)+'">','Move',function(){var d=$('pcmd').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;pm.d=d;PCSEL=d;save()});return}
+if(a==='pcdel'){var P0=pcD();P0.items=P0.items.filter(function(i){return String(i.id)!==String(t.dataset.id)});save();closeSheet();rToday();return}
+if(a==='pcrm'){var cid=t.dataset.id,cc=NTO_CL.filter(function(y){return y[0]===cid})[0];sheet('Remove from Plan','<p style="margin:2px 0 10px">Stop showing <b>'+esc(cc?cc[1]:'this class')+'</b> every week on your Plan calendar?</p><label style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="pcun" style="width:auto"> Also un-star it in Muscle Mania</label>','Remove',function(){pcD().cx[cid]=1;if($('pcun').checked)delete nto().hi['gym:'+cid];save()});return}
 if(a==='vstdone'){VSSEL=String(VSSEL)===String(id)?'':id;rToday();return}if(a==='vstcan'){VSSEL='';rToday();return}if(a==='vstok'){VSSEL='';var vt2=by(S.vst,id);if(vt2){VSU={id:id,d:vt2.d};vt2.d=ymd(0);save();rToday();vsToast('Done: '+vt2.n)}return}if(a==='vstundo'){if(VSU){var vu=by(S.vst,VSU.id);if(vu){vu.d=VSU.d;save();rToday()}VSU=null}var vte=$('vsTo');if(vte)vte.remove();return}
 if(a==='vstdel'){S.vst=S.vst.filter(function(x){return x.id!==id});save();closeSheet();rToday();return}
 if(a==='wkmon'){wkV=Math.min(0,wkV+ +t.dataset.v);rToday();return}
