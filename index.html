@@ -1226,6 +1226,11 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .qte{position:absolute;right:4px;bottom:4px;background:none;border:0;color:#3df5c0;opacity:.6;font:700 13px var(--body);padding:4px}
 .qtr{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}.qtr span{flex:1;font-style:italic}.qtr button{background:none;border:0;color:#ff7a8a;font:900 20px var(--body);padding:0 6px}
 #dbk #heist .sec h3{font:800 9.5px system-ui;letter-spacing:2px;color:var(--dS,#8a5a1c)!important}#dbk #heist .sec .sub{color:var(--dS,#8a5a1c);opacity:.85}
+.tex{margin-top:16px;padding:12px 14px}.teh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.teh b{font:900 13px var(--body);letter-spacing:.2em}.teh span{font:700 11px var(--body);opacity:.7}
+.teadd{display:flex;gap:8px;margin-bottom:6px}.teadd textarea{flex:1;min-width:0;resize:none;border-radius:12px;padding:10px 12px;font:600 14px var(--body);min-height:42px;max-height:120px}.teadd button{flex:none;width:44px;border:0;border-radius:12px;background:#12b89a;color:#04261e;font:900 22px var(--body)}
+.ter{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(128,140,170,.25)}.tek{flex:none;width:24px;height:24px;border-radius:8px;border:2.5px solid currentColor;background:none;color:inherit;display:grid;place-items:center;font:900 13px var(--body);padding:0}.ter.dn .tek{background:#2fcf86;border-color:#2fcf86;color:#052e27}.ter.dn .tet{text-decoration:line-through;opacity:.5}
+.tet{flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;font:700 14px/1.25 var(--body);padding:4px 0;overflow-wrap:anywhere}.tex2{flex:none;background:none;border:0;color:inherit;opacity:.5;font:900 20px var(--body);padding:0 6px}
+.telk{display:block;background:none;border:0;color:inherit;opacity:.75;font:800 12px var(--body);padding:8px 0 2px}
 </style>
 </head>
 <body>
@@ -1431,7 +1436,7 @@ var y=moodV.y,mo=moodV.m,first=new Date(y,mo,1),dim=new Date(y,mo+1,0).getDate()
 for(var d=1;d<=dim;d++)if((D[pre+pad(d)]||[]).length)days++;
 var h='<div class="pnh"><div><div class="disp title">Mood</div><div class="sub">life is too short for mental spirals</div></div></div><div class="mchips">'+MOODS.map(function(m){return'<button class="mchip" data-a="mpick" data-k="'+m[0]+'"><i style="background:'+m[2]+'"></i>'+m[1]+'</button>'}).join('')+'</div>';
 var tl=(D[td]||[]).slice().sort(function(a,b){return a.t-b.t});
-h+='<div class="sec slim" style="margin-top:18px"><h3>TODAY</h3></div>'+(tl.length?'<div class="mchips mtd">'+tl.map(function(e){var m=mInfo(e.k);return'<button class="mchip" data-a="medit" data-d="'+td+'" data-id="'+e.id+'"><i style="background:'+m[2]+'"></i>'+m[1]+'</button>'}).join('')+'</div>':'<div class="none" style="margin-top:8px">Nothing logged yet. Tap a mood above.</div>');
+
 var dl=0,cells='';for(var q=20;q>=0;q--){var k=ymd(-q),l=D[k]||[],st='';if(l.length){dl++;var av=mAvg(l);st=' style="background:'+av.bg+';color:'+av.fg+'"'}var dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-q);cells+='<button class="md'+(k===td?' tdy':'')+'" data-a="moday" data-d="'+k+'"'+st+' aria-label="'+k+'">'+(dd.getDate()===1?dd.toLocaleDateString([],{month:'short'})+' 1':dd.getDate())+'</button>'}
 h+='<div class="mcard mcal l21 dmood" style="margin-top:16px"><div class="l21h"><span class="ml">Last 3 weeks</span><b class="mdays">'+dl+(dl===1?' day':' days')+' logged</b></div><div class="mgrid">'+cells;
 h+='</div><div style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:12px;color:#d9c2ff">'+Object.keys(PIL).map(function(k){return'<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:'+PIL[k][1]+'"></i>'+PIL[k][0]+'</span>'}).join('')+'</div></div>';
@@ -1605,7 +1610,7 @@ var hTT=h;h=hM1;var hOF=ofHtml();
 if(!TDHIDE)h+='<div class="btnrow"><button class="addop" data-a="glopen">Compendium</button></div>';
 var hM2=h;h='';h+=sqHtml();
 h=hM1+pcHtml()+vstHtml()+hM2.slice(hM1.length);
-$('today').innerHTML=h+cofHtml()+rtHtml()+fusHtml()+memHtml()}
+$('today').innerHTML=h+teHtml()+cofHtml()+rtHtml()+fusHtml()+memHtml()}
 
 var TDHIDE=true,tdArch=false,qdT='',qdS='Knowledge',qdOpen=false,stOpen=false,sqOpen=false;
 function fdn(x){return dd(x)===1?'NEXT DAY':fd(x)}
@@ -2237,6 +2242,15 @@ function qtHtml(){var q=qtD();return'<div class="qt"><button class="qtb" data-a=
 function qtShow(){var q=qtD(),e=$('qtt');if(!e)return;e.style.opacity=0;setTimeout(function(){var e2=$('qtt');if(e2){e2.textContent=q.l[q.i].t;e2.style.opacity=1}},250)}
 function qtSheet(){var q=qtD();sheet('Quotes','<div id="qtl">'+q.l.map(function(x){return'<div class="qtr"><span>'+esc(x.t)+'</span><button data-a="qtdel" data-id="'+x.id+'" aria-label="Delete">×</button></div>'}).join('')+'</div><label for="qtn">Add a quote</label><input id="qtn" maxlength="160" placeholder="Write your own">','Add',function(){var v=$('qtn').value.trim();if(!v)return true;q.l.push({id:'q'+Date.now().toString(36),t:v});q.i=q.l.length-1;save();rToday();setTimeout(qtSheet,0)})}
 setInterval(function(){try{var q=qtD();if(tab==='today'&&q.l.length>1&&!$('sheet').classList.contains('on')&&$('qtt')){q.i=(q.i+1)%q.l.length;save();qtShow()}}catch(e){}},20000);
+
+/* ===== Third Eye: things to research later ===== */
+var TEALL=false,TEDN=false;
+function teD(){var o=S.te||(S.te={});o.items=o.items||[];return o}
+function teRow(i){return'<div class="ter'+(i.d?' dn':'')+'"><button class="tek" data-a="tedn" data-id="'+i.id+'" aria-label="'+(i.d?'Undo researched':'Mark researched')+'">'+(i.d?'✓':'')+'</button><button class="tet" data-a="teedit" data-id="'+i.id+'">'+esc(i.t)+'</button><button class="tex2" data-a="tedl" data-id="'+i.id+'" aria-label="Delete">×</button></div>'}
+function teHtml(){var L=teD().items,op=L.filter(function(i){return !i.d}),dn=L.filter(function(i){return i.d}),sh=TEALL?op:op.slice(0,5);
+return'<div class="card tex"><div class="teh"><b>THIRD EYE</b><span>'+(op.length?op.length+' to look into':'nothing queued')+'</span></div><div class="teadd"><textarea id="tein" rows="1" maxlength="400" placeholder="Something to look into…"></textarea><button data-a="teadd" aria-label="Add">+</button></div>'+sh.map(teRow).join('')+(op.length>5?'<button class="telk" data-a="temore">'+(TEALL?'Show fewer ▴':'Show all ('+op.length+') ▾')+'</button>':'')+(dn.length?'<button class="telk" data-a="tedone">Researched ('+dn.length+') '+(TEDN?'▴':'▾')+'</button>'+(TEDN?dn.map(teRow).join(''):''):'')+'</div>'}
+function teAdd(){var e=$('tein');if(!e)return;var L=e.value.split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);if(!L.length)return;var T=teD();L.reverse().forEach(function(t,k){T.items.unshift({id:'e'+Date.now().toString(36)+k,t:t.slice(0,200),d:0})});save();rToday()}
+document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='tein'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();teAdd()}});
 /* ===== Game countdown (Tartarus) ===== */
 var GCO=false,GCC=['','c2','c3','c4'];
 function gcL(){return S.gc||(S.gc=[])}
@@ -3406,6 +3420,12 @@ if(a==='pcrmv'){var rm=pcFindR(t.dataset.id),key=t.dataset.k;if(rm)sheet('Move '
 if(a==='qtnext'){var q1=qtD();if(q1.l.length>1){q1.i=(q1.i+1)%q1.l.length;save();qtShow()}return}
 if(a==='qtedit'){qtSheet();return}
 if(a==='qtdel'){var q2=qtD();if(q2.l.length>1){q2.l=q2.l.filter(function(x){return x.id!==t.dataset.id});q2.i=0;save();closeSheet();rToday();qtSheet()}return}
+if(a==='teadd'){teAdd();return}
+if(a==='temore'){TEALL=!TEALL;rToday();return}
+if(a==='tedone'){TEDN=!TEDN;rToday();return}
+if(a==='tedn'){var te1=teD().items.filter(function(i){return i.id===t.dataset.id})[0];if(te1){te1.d=te1.d?0:1;save();rToday()}return}
+if(a==='tedl'){var T2=teD();T2.items=T2.items.filter(function(i){return i.id!==t.dataset.id});save();rToday();return}
+if(a==='teedit'){var te3=teD().items.filter(function(i){return i.id===t.dataset.id})[0];if(te3)sheet('Edit','<label for="tee" style="margin-top:0">Look into</label><input id="tee" maxlength="200" value="'+esc(te3.t)+'">','Save',function(){var v=$('tee').value.trim();if(!v)return false;te3.t=v;save()});return}
 if(a==='pcday'){PCSEL=t.dataset.d;var dq=ntoD(PCSEL),nw=new Date();PCMO=(dq.getFullYear()-nw.getFullYear())*12+dq.getMonth()-nw.getMonth();rToday();return}
 if(a==='pcprev'||a==='pcnext'){PCMO+=a==='pcnext'?1:-1;rToday();return}
 if(a==='pcadd'){pcSheet(t.dataset.k);return}
