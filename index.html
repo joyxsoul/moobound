@@ -1117,7 +1117,7 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .vsfg .vscf{grid-column:1/-1;margin:2px 0 0}
 .vscf b{flex:1;min-width:0;font:700 12px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vscf button{flex:1;font:800 12px var(--body);border-radius:9px;padding:6px 11px;min-height:30px;background:transparent;color:inherit;border:1.5px solid currentColor;opacity:.85}
-.vscf button.ok{background:#2fcf86;color:#052e27;border-color:#2fcf86;opacity:1}
+.vscf button.dl{color:#ff6b6b;border-color:#ff6b6b}.vsfx .vscf button.dl{color:#c0282d!important;border-color:#c0282d}.vscf button.ok{background:#2fcf86;color:#052e27;border-color:#2fcf86;opacity:1}
 
 /* slim tower cards, Conquered-only button */
 .twb.tws{margin-top:8px;padding:8px 10px 8px 38px!important;min-height:0}
@@ -1272,7 +1272,7 @@ body.mbmain #sheet.kb{align-items:flex-start}
 <div id="sheet"></div>
 </div>
 <script>
-var MBLITE=(function(){var q=location.search,v='';if(/[?&]sidequest\b/.test(q))return true;if(/[?&]mainquest\b/.test(q))return false;try{if(/[?&]lite\b/.test(q)){localStorage.setItem('moonbound-device','lite');return true}if(/[?&]main\b/.test(q)){localStorage.setItem('moonbound-device','main');return false}v=localStorage.getItem('moonbound-device')||''}catch(e){if(/[?&]lite\b/.test(q))return true}return v==='lite'})();document.title=MBLITE?'Moonbound Lite':'Moonbound Main';document.body.classList.toggle('mbmain',!MBLITE);
+var MBLITE=(function(){var q=location.search,v='',h=location.hash,sv='';if(/[?&]sidequest\b/.test(q)||h==='#sidequest')return true;if(/[?&]mainquest\b/.test(q)||h==='#mainquest')return false;try{sv=sessionStorage.getItem('moonbound-visit')||''}catch(e){}if(sv==='lite'&&!/[?&](lite|main)\b/.test(q))return true;if(sv==='main'&&!/[?&](lite|main)\b/.test(q))return false;try{sessionStorage.removeItem('moonbound-visit')}catch(e){}try{if(/[?&]lite\b/.test(q)){localStorage.setItem('moonbound-device','lite');return true}if(/[?&]main\b/.test(q)){localStorage.setItem('moonbound-device','main');return false}v=localStorage.getItem('moonbound-device')||''}catch(e){if(/[?&]lite\b/.test(q))return true}return v==='lite'})();document.title=MBLITE?'Moonbound Lite':'Moonbound Main';document.body.classList.toggle('mbmain',!MBLITE);
 if(!MBLITE){(function(){function wrap(el){var k=[].slice.call(el.childNodes);if(k.length===1&&k[0].classList&&k[0].classList.contains('mbcols'))return;if(!k.length)return;var w=document.createElement('div');w.className='mbcols';k.forEach(function(n){w.appendChild(n)});el.appendChild(w)}
 [].slice.call(document.querySelectorAll('.screen')).forEach(function(el){if(el.id==='diet')return;wrap(el);new MutationObserver(function(){wrap(el)}).observe(el,{childList:true})})})()}
 
@@ -1640,7 +1640,7 @@ var hTT=h;h=hM1;var hOF=ofHtml();
 if(!TDHIDE)h+='<div class="btnrow"><button class="addop" data-a="glopen">Compendium</button></div>';
 var hM2=h;h='';h+=sqHtml();
 h=hM1+hTT+pcHtml()+hM2.slice(hM1.length);
-$('today').innerHTML=(MBLITE?'':h)+(MBLITE?vstHtml()+fusHtml():rtHtml())+memHtml()+'<div class="btnrow" style="margin:18px 0 8px"><button class="addop" data-a="'+(MBLITE?'mainquest">Main Quest':'sidequest">Side Quest')+'</button></div>'}
+$('today').innerHTML=(MBLITE?'':h)+(MBLITE?vstHtml()+fusHtml():rtHtml())+memHtml()+'<div class="btnrow" style="margin:18px 0 8px"><button class="addop" data-a="'+(MBLITE?'mainquest">Fold':'sidequest">S24')+'</button></div>'}
 
 var TDHIDE=true,tdArch=false,qdT='',qdS='Knowledge',qdOpen=false,stOpen=false,sqOpen=false;
 function fdn(x){return dd(x)===1?'NEXT DAY':fd(x)}
@@ -1716,7 +1716,7 @@ function vstTxt(n){return n===null?'Not yet':n<=0?'Today':n===1?'Yesterday':n<14
 function vstShort(n){return n===null?'new':n<=0?'0d':n<14?n+'d':n<60?Math.floor(n/7)+'w':Math.floor(n/30)+'mo'}
 function vstRow(t){var n=vstAgo(t.d),lv=n===null?'n':n>=14?'r':n>=7?'y':'g',ind=n!==null&&/indulge/i.test((t.n||'')+' '+(t.g||'')),ic=ind?'hsl('+Math.round(Math.min(14,Math.max(0,n))/14*135)+',75%,58%)':'';return'<button class="vsti'+(String(t.id)===String(VSSEL)?' sel':'')+'" data-a="vstdone" data-lp="1" data-id="'+t.id+'"><i class="vl'+lv+'"'+(ind?' style="background:'+ic+';box-shadow:0 0 8px '+ic+'"':'')+'></i>'+'<span class="vsn">'+esc(t.n)+'</span><small>'+vstShort(n)+'</small></button>'}
 var VSRO=false,VSSEL='';
-function vscf(t){return'<div class="vscf"><button data-a="vstcan">Cancel</button><button class="ok" data-a="vstok" data-id="'+t.id+'">\u2713 Confirm</button></div>'}
+function vscf(t){return'<div class="vscf"><button data-a="vstcan">Cancel</button><button class="dl" data-a="vstdel" data-id="'+t.id+'">Delete</button><button class="ok" data-a="vstok" data-id="'+t.id+'">\u2713 Confirm</button></div>'}
 function vsSelT(L){return VSSEL?L.filter(function(x){return String(x.id)===String(VSSEL)})[0]:null}
 function vstGOrd(){var o=S.vsgo||[],all=vstGNames(),r=[];o.forEach(function(g){if(all.indexOf(g)>=0&&r.indexOf(g)<0)r.push(g)});all.forEach(function(g){if(r.indexOf(g)<0)r.push(g)});return r}
 function vstBody(L){if(!L.length)return'<div class="vstno">No chores yet.</div>';var gn=vstGOrd(),gs=gn.concat(['']).filter(function(g){return L.some(function(x){return(x.g||'')===g})});
@@ -3464,7 +3464,7 @@ if(a==='qtdel'){var q2=qtD();if(q2.l.length>1){q2.l=q2.l.filter(function(x){retu
 if(a==='iarest'){iaD()[t.dataset.k]=0;save();render();return}
 if(a==='thorarch'){S.thorA=true;save();rDbk();return}
 if(a==='thorrest'){S.thorA=false;save();rDbk();return}
-if(a==='mainquest'){location.href=location.pathname+'?mainquest';return}if(a==='sidequest'){location.href=location.pathname+'?sidequest';return}if(a==='pcview'){S.pcv=t.dataset.v;PCMO=0;save();rToday();return}
+if(a==='mainquest'||a==='sidequest'){var vq=a==='sidequest'?'lite':'main';try{sessionStorage.setItem('moonbound-visit',vq)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search+'#'+a)}catch(e){location.hash=a}location.reload();return}if(a==='pcview'){S.pcv=t.dataset.v;PCMO=0;save();rToday();return}
 if(a==='pcday'){PCSEL=t.dataset.d;var dq=ntoD(PCSEL),nw=new Date();PCMO=(dq.getFullYear()-nw.getFullYear())*12+dq.getMonth()-nw.getMonth();rToday();return}
 if(a==='pcprev'||a==='pcnext'){PCMO+=a==='pcnext'?1:-1;rToday();return}
 if(a==='pcadd'){pcSheet(t.dataset.k);return}
@@ -3474,7 +3474,7 @@ if(a==='pcmv'){var pm=pcFind(t.dataset.id||id);if(pm)sheet('Reschedule','<p styl
 if(a==='pcdel'){var P0=pcD();P0.items=P0.items.filter(function(i){return String(i.id)!==String(t.dataset.id)});save();closeSheet();rToday();return}
 if(a==='pcrm'){var cid=t.dataset.id,cc=NTO_CL.filter(function(y){return y[0]===cid})[0];sheet('Remove from Plan','<p style="margin:2px 0 10px">Stop showing <b>'+esc(cc?cc[1]:'this class')+'</b> every week on your Plan calendar?</p><label style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="pcun" style="width:auto"> Also un-star it in Muscle Mania</label>','Remove',function(){pcD().cx[cid]=1;if($('pcun').checked)delete nto().hi['gym:'+cid];save()});return}
 if(a==='vstdone'){VSSEL=String(VSSEL)===String(id)?'':id;rToday();return}if(a==='vstcan'){VSSEL='';rToday();return}if(a==='vstok'){VSSEL='';var vt2=by(S.vst,id);if(vt2){VSU={id:id,d:vt2.d};vt2.d=ymd(0);save();rToday();vsToast('Done: '+vt2.n)}return}if(a==='vstundo'){if(VSU){var vu=by(S.vst,VSU.id);if(vu){vu.d=VSU.d;save();rToday()}VSU=null}var vte=$('vsTo');if(vte)vte.remove();return}
-if(a==='vstdel'){S.vst=S.vst.filter(function(x){return x.id!==id});save();closeSheet();rToday();return}
+if(a==='vstdel'){var dv=by(S.vst,id);if(!dv)return;sheet('Delete chore?','<div style="padding:4px 0 8px">Delete "'+esc(dv.n)+'" from Upkeep? This can\'t be undone.</div>','Delete',function(){S.vst=S.vst.filter(function(x){return String(x.id)!==String(id)});if(String(VSSEL)===String(id))VSSEL='';save();rToday()});return}
 if(a==='wkmon'){wkV=Math.min(0,wkV+ +t.dataset.v);rToday();return}
 if(a==='wkday'){wkSheet(t.dataset.d);return}
 if(a==='wkpk'){t.classList.toggle('on');return}
