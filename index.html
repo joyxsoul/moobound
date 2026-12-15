@@ -1239,6 +1239,26 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .pcsg{display:flex;background:rgba(6,53,44,.15);border-radius:12px;padding:3px}.pcsg button{border:0;background:none;color:#06352c;border-radius:9px;padding:5px 11px;font:900 11px var(--body)}.pcsg button.on{background:#06352c;color:#b8ffe6}.pcrg{text-align:center;font:900 13px var(--body);margin:-2px 0 8px}.pcrg button{background:none;border:0;color:inherit;font:900 18px var(--body);padding:0 12px;line-height:1}
 .pch span{display:none}
 
+/* Today's Time rows */
+#today .slot{display:block;max-width:520px;padding:10px 12px 8px}
+#today .slot .l{display:flex;align-items:baseline;gap:10px;width:auto;padding:0;margin:0 0 3px}
+#today .slot .t{font-size:19px}
+#today .slot .h{margin:0;font-size:10px;letter-spacing:.1em;opacity:.8}
+#today .slot .r{display:block}
+#today .task{display:flex;align-items:center;gap:9px;width:100%;min-height:32px;padding:5px 0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:0;text-align:left}
+#today .task:first-child{border-top:0}
+#today .task span{flex:1;min-width:0;text-align:left;padding:0;font:800 12px/1.25 var(--body);letter-spacing:.04em;text-transform:uppercase;color:inherit}
+#today .task em{margin-left:auto;font:800 10px/1 var(--body);font-style:normal;letter-spacing:.07em;padding:4px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap;flex:none;color:inherit}
+#today .task .tck{flex:none;width:16px;height:16px;border-radius:5px;border:2px solid currentColor;display:inline-block;opacity:.85}
+#today .task.done .tck{position:relative}
+#today .task.done .tck::after{content:'';position:absolute;left:3.5px;top:-.5px;width:4px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(40deg)}
+#today .task.done span{text-decoration:line-through;opacity:.5}
+#today .task.done em{opacity:.5}
+#today .task.ghost{opacity:.6}#today .task.ghost .tck{border-style:dashed}
+#today .slot:has(.r>.none){display:flex;align-items:center;justify-content:space-between;gap:12px}
+#today .slot:has(.r>.none) .l{margin:0}
+#today .slot .r:has(>.none:only-child){display:block;flex:none}
+#today .slot .none{padding:0;font-size:12px;opacity:.55;text-align:right}
 /* Fold8 / wide layouts (Main only) */
 body.mbmain{padding:8px;align-items:stretch}
 body.mbmain .phone{max-width:1500px;height:calc(100dvh - 16px);max-height:none;border-radius:26px}
@@ -1633,8 +1653,8 @@ h+='<div class="card ops"><div class="list">'+(ops.length?'<div class="ophd">DAY
 var hM1=h;h='';h+='<div class="sec tt"><h3>TODAY’S TIME</h3></div><div class="grp tt3"><button class="pill alt" data-a="tplan">Planner</button><button class="pill grn" data-a="tquick">Quick Time</button></div>';
 SLOTS.forEach(function(s){var ts=S.tasks.filter(function(t){return t.slot===s.k}).sort(function(a,b){return String(a.t).localeCompare(String(b.t),undefined,{sensitivity:'base'})});
 h+='<div class="slot'+(s.k==='dark'?' night':'')+(s.k===curSlot()?' now':'')+'"><div class="l"><div class="t">'+s.n+'</div>'+(s.h?'<div class="h">'+s.h+'</div>':'')+'</div><div class="r">';
-var gh=S.rec.filter(function(r){return r.slot===s.k&&r.on!==ymd(0)}).sort(function(a,b){return String(a.t).localeCompare(String(b.t),undefined,{sensitivity:'base'})});h+=gh.map(function(r){return'<button class="task ghost" data-a="recon" data-id="'+r.id+'"><span>'+esc(r.t)+'</span><em>'+r.stat.toUpperCase()+'</em></button>'}).join('');
-h+=ts.length?ts.map(function(t){return'<button class="task'+(t.done?' done':'')+'" data-a="task" data-id="'+t.id+'"><span>'+esc(t.t)+'</span><em>'+(t.done?'+1 ':'')+t.stat.toUpperCase()+'</em></button>'}).join(''):(gh.length?'':'<div class="none">Nothing planned</div>');
+var gh=S.rec.filter(function(r){return r.slot===s.k&&r.on!==ymd(0)}).sort(function(a,b){return String(a.t).localeCompare(String(b.t),undefined,{sensitivity:'base'})});h+=gh.map(function(r){return'<button class="task ghost" data-a="recon" data-id="'+r.id+'"><i class="tck"></i><span>'+esc(r.t)+'</span><em>'+r.stat.toUpperCase()+'</em></button>'}).join('');
+h+=ts.length?ts.map(function(t){return'<button class="task'+(t.done?' done':'')+'" data-a="task" data-id="'+t.id+'"><i class="tck"></i><span>'+esc(t.t)+'</span><em>'+(t.done?'+1 ':'')+t.stat.toUpperCase()+'</em></button>'}).join(''):(gh.length?'':'<div class="none">Nothing planned</div>');
 h+='</div></div>'});
 var hTT=h;h=hM1;var hOF=ofHtml();
 if(!TDHIDE)h+='<div class="btnrow"><button class="addop" data-a="glopen">Compendium</button></div>';
