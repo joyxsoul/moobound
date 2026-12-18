@@ -1205,6 +1205,16 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .asgate{margin:10px 0 7px;width:100%;text-align:center;padding:12px 8px;background:linear-gradient(90deg,transparent,#ffd45a33,transparent);border-top:1px solid #ffd45a77;border-bottom:1px solid #ffd45a77;font:800 11px var(--body);letter-spacing:.16em;color:#ffe9a8;text-transform:uppercase}.asgate small{display:block;font:600 10px var(--body);letter-spacing:.05em;opacity:.7;margin-top:2px;text-transform:none}
 .asbase{width:104%;height:14px;background:#12163f;border-top:3px solid #2f3993;margin-top:4px;border-radius:4px}
 .asall{margin-top:16px;width:100%;padding:12px;border-radius:12px;border:1.5px dashed rgba(255,233,168,.5);background:transparent;color:#ffe9a8;font:800 12px var(--body);letter-spacing:.08em}.asmini{font:600 12px var(--body);opacity:.6;margin:10px 0}
+
+.clw{margin:0 0 18px}.clhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.clhd span{font:900 12px var(--body);letter-spacing:.2em;color:#0b4fe0}.clnew{background:#e4ecff;border:0;color:#0b4fe0;border-radius:99px;padding:6px 12px;font:800 12px var(--body)}
+.clempty{font:600 12px var(--body);opacity:.6;padding:6px 2px}
+.clcard{background:#fff;border-radius:14px;box-shadow:0 1px 8px #1a2a6c14;margin-bottom:8px;color:#14203d;position:relative}.clcard.cldragging,.clit.cldragging{z-index:5;box-shadow:0 8px 24px #0b1a5a44;opacity:.95;background:#f4f7ff}
+.clh{display:flex;align-items:center;gap:8px;padding:10px 12px}.cldrag{touch-action:none;cursor:grab;color:#9aa6c4;font:900 14px var(--body);letter-spacing:-2px;padding:6px 4px;user-select:none}
+.clt{flex:1;background:none;border:0;text-align:left;font:800 15px var(--body);color:#14203d;padding:4px 0}.clc{font:800 12px var(--body);color:#7a88ab}.clc.all{color:#0f9a7d}.clm{background:none;border:0;color:#9aa6c4;font-size:18px;padding:0 4px}
+.clbody{padding:0 12px 10px}.clit{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eef1fa;background:#fff;position:relative}
+.clck{width:22px;height:22px;border-radius:7px;border:2px solid #b6c4ea;background:#fff;flex:none;padding:0}.clit.dn .clck{background:#17b897;border-color:#17b897;box-shadow:inset 0 0 0 3px #fff}
+.clx{flex:1;font:600 14px var(--body);color:#14203d}.clit.dn .clx{color:#9aa6c4;text-decoration:line-through}.cldel{background:none;border:0;color:#c3cbe0;font-size:13px;padding:4px}
+.cladd{display:flex;gap:6px;margin-top:8px}.cladd input{flex:1;border:1px solid #d5ddf2;border-radius:10px;padding:8px 10px;font:600 14px var(--body);background:#f7f9ff;color:#14203d}.cladd button{border:0;background:#0b4fe0;color:#fff;border-radius:10px;padding:0 14px;font:800 13px var(--body)}
 .dbkdiv{margin:30px 4px 10px;padding-top:16px;border-top:1px solid rgba(140,180,255,.25);font:900 12px var(--body);letter-spacing:.22em;opacity:.75}.gcrt{margin:14px 2px 2px;font:800 10px var(--body);letter-spacing:.14em;color:#ffe9a8;opacity:.55}.gcrel{opacity:.5;filter:grayscale(1)}.gctg{display:block;margin:8px auto 4px;background:none;border:0;color:#ffe9a8;font:700 12px var(--body)}
 .gcem{padding:10px 4px;font-weight:700;opacity:.85;font-size:13px}
 
@@ -1502,6 +1512,41 @@ if(a==='asc_sw'){asD().cur=+t.dataset.id;save();closeSheet();rAscent();return tr
 if(a==='asc_reset'&&g){closeSheet();setTimeout(function(){sheet('Reset progress?','<div style="padding:4px 0 8px">Un-check every checkpoint in "'+esc(g.n)+'"?</div>','Reset',function(){asFl(g).forEach(function(o){o.f.d=0});save();rAscent()})},0);return true}
 if(a==='asc_del'&&g){closeSheet();setTimeout(function(){sheet('Delete game?','<div style="padding:4px 0 8px">Delete "'+esc(g.n)+'" and its progress? This can\'t be undone.</div>','Delete',function(){var A=asD();A.games=A.games.filter(function(q){return q!==g});A.cur=A.games[0]?A.games[0].id:0;save();rAscent()})},0);return true}
 return false}
+
+/* ===== Checklists (Daybreak) ===== */
+var CLX={};
+function clD(){return S.cl||(S.cl={lists:[]})}
+function clById(id){return clD().lists.filter(function(l){return String(l.id)===String(id)})[0]}
+function clVis(l){return l.items.filter(function(x){return!x.d}).concat(l.items.filter(function(x){return x.d}))}
+function clHtml(){var L=clD().lists,h='<div class="clw"><div class="clhd"><span>CHECKLISTS</span><button class="clnew" data-a="cl_new">+ New</button></div>';
+if(!L.length)h+='<div class="clempty">No checklists yet. Tap + New to make one.</div>';
+L.forEach(function(l){var v=clVis(l),dn=l.items.filter(function(x){return x.d}).length,op=!CLX[l.id];
+h+='<div class="clcard" data-id="'+l.id+'"><div class="clh"><span class="cldrag" data-k="l" title="Drag to reorder">\u22ee\u22ee</span><button class="clt" data-a="cl_fold" data-id="'+l.id+'">'+esc(l.n)+'</button><span class="clc'+(l.items.length&&dn===l.items.length?' all':'')+'">'+dn+'/'+l.items.length+'</span><button class="clm" data-a="cl_menu" data-id="'+l.id+'" aria-label="Menu">\u22ef</button></div>';
+if(op){h+='<div class="clbody">'+v.map(function(x){return'<div class="clit'+(x.d?' dn':'')+'" data-id="'+x.id+'"><span class="cldrag" data-k="i" data-l="'+l.id+'">\u22ee\u22ee</span><button class="clck" data-a="cl_tg" data-l="'+l.id+'" data-id="'+x.id+'" aria-label="Toggle"></button><span class="clx" data-a="cl_tg" data-l="'+l.id+'" data-id="'+x.id+'">'+esc(x.t)+'</span><button class="cldel" data-a="cl_rm" data-l="'+l.id+'" data-id="'+x.id+'" aria-label="Remove">\u2715</button></div>'}).join('')+'<div class="cladd"><input id="cli'+l.id+'" maxlength="80" placeholder="Add an item" data-l="'+l.id+'"><button data-a="cl_add" data-id="'+l.id+'">Add</button></div></div>'}
+h+='</div>'});
+return h+'</div>'}
+function clAct(a,t){var l=t.dataset.l?clById(t.dataset.l):t.dataset.id?clById(t.dataset.id):null;
+if(a==='cl_new'){sheet('New checklist','<label for="cln">Name</label><input id="cln" maxlength="40" placeholder="e.g. Packing">','Create',function(){var n=V('cln');if(!n)return false;clD().lists.push({id:Date.now(),n:n,items:[]});save();rDbk()});return true}
+if(a==='cl_fold'&&l){CLX[l.id]=!CLX[l.id];rDbk();return true}
+if(a==='cl_add'&&l){var i=$('cli'+l.id),v=i&&i.value.trim();if(v){l.items.push({id:Date.now()+Math.floor(Math.random()*999),t:v,d:0});save();rDbk();var n=$('cli'+l.id);if(n)n.focus()}return true}
+if(a==='cl_tg'&&l){var x=l.items.filter(function(q){return String(q.id)===t.dataset.id})[0];if(x){x.d=x.d?0:1;save();rDbk()}return true}
+if(a==='cl_rm'&&l){l.items=l.items.filter(function(q){return String(q.id)!==t.dataset.id});save();rDbk();return true}
+if(a==='cl_menu'&&l){sheet(esc(l.n),'<button class="opt" data-a="cl_ren" data-id="'+l.id+'">Rename</button><button class="opt" data-a="cl_unc" data-id="'+l.id+'">Uncheck all</button><button class="opt" data-a="cl_del" data-id="'+l.id+'" style="color:#ff9a8a">Delete checklist</button>',null);return true}
+if(a==='cl_ren'&&l){closeSheet();setTimeout(function(){sheet('Rename checklist','<label for="cln">Name</label><input id="cln" maxlength="40" value="'+esc(l.n)+'">','Save',function(){var n=V('cln');if(!n)return false;l.n=n;save();rDbk()})},0);return true}
+if(a==='cl_unc'&&l){l.items.forEach(function(x){x.d=0});save();closeSheet();rDbk();return true}
+if(a==='cl_del'&&l){closeSheet();setTimeout(function(){sheet('Delete checklist?','<div style="padding:4px 0 8px">Delete "'+esc(l.n)+'" and its '+l.items.length+' items? This can\'t be undone.</div>','Delete',function(){var D=clD();D.lists=D.lists.filter(function(q){return q!==l});save();rDbk()})},0);return true}
+return false}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.dataset&&e.target.dataset.l&&/^cli/.test(e.target.id)){e.preventDefault();var b=document.querySelector('[data-a="cl_add"][data-id="'+e.target.dataset.l+'"]');if(b)b.click()}});
+document.addEventListener('pointerdown',function(e){var h=e.target.closest&&e.target.closest('.cldrag');if(!h)return;e.preventDefault();var isL=h.dataset.k==='l',sel=isL?'.clcard':'.clit',el=h.closest(sel),par=el.parentNode,sibs=[].slice.call(par.children).filter(function(c){return c.matches(sel)}),r0=el.getBoundingClientRect(),c0=r0.top+r0.height/2,y0=e.clientY;
+el.classList.add('cldragging');try{h.setPointerCapture(e.pointerId)}catch(x){}
+var mv=function(ev){el.style.transform='translateY('+(ev.clientY-y0)+'px)'};
+var up=function(ev){h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);el.classList.remove('cldragging');el.style.transform='';
+var fc=c0+(ev.clientY-y0),ni=0;sibs.forEach(function(c){if(c===el)return;var r=c.getBoundingClientRect();if(r.top+r.height/2<fc)ni++});
+var oi=sibs.indexOf(el);if(ni===oi||Math.abs(ev.clientY-y0)<4)return;
+if(isL){var Ls=clD().lists,it=Ls.filter(function(q){return String(q.id)===el.dataset.id})[0];Ls.splice(Ls.indexOf(it),1);Ls.splice(ni,0,it)}
+else{var l=clById(h.dataset.l),vv=clVis(l),it2=vv.filter(function(q){return String(q.id)===el.dataset.id})[0];vv.splice(vv.indexOf(it2),1);vv.splice(ni,0,it2);l.items=vv}
+save();rDbk()};
+h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
 function rollPlan(){var t=ymd(0),ch=false;if(S.rolled!==t){S.log=S.log||{};S.log[S.rolled]=S.tasks.map(function(x){return{t:x.t,slot:x.slot,stat:x.stat,done:!!x.done}});S.tasks.forEach(function(x){if(!x.done&&!x.rec)S.misc.push({id:++nid,t:x.t,stat:x.stat,from:S.rolled})});S.tasks=[];S.misc=cpList();S.rolled=t;ch=true}S.plan.filter(function(p){return p.date<=t}).forEach(function(p){S.tasks.push({id:++nid,t:p.t,slot:p.slot,stat:p.stat,done:false});ch=true});S.plan=S.plan.filter(function(p){return p.date>t});(S.rec||[]).forEach(function(r){if(r.on!==t&&recDue(r,t)){r.on=t;S.tasks.push({id:++nid,t:r.t,slot:r.slot,stat:r.stat,done:false,rec:r.id});ch=true}});return ch}
 var DAYS14=[1,2,3,4,5,6,7,8,9,10,11,12,13,14];
 function dl(i){var d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString('en-US',{weekday:'short'})+' '+d.getDate()}
@@ -2255,7 +2300,7 @@ function dbkSum(){var d=dbk(),sp=0,parts=[];d.habs.forEach(function(h){var u=dbk
 function dbkHab(id){var d=dbk();return d.habs.filter(function(h){return h.id===id})[0]}
 function rDbk(){var el=$('dbk');if(!el)return;var d=dbk(),asg=0;d.habs.forEach(function(h){asg+=d.al[h.id]||0});
 var fm=d.free*60,left=fm-asg,pct=fm>0?Math.min(100,asg/fm*100):0,over=asg>fm;
-var h='<div class="dbh">DAYBREAK</div>';
+var h='<div class="dbh">DAYBREAK</div>'+clHtml();
 if(d.ask){var a=d.ask;h+='<div class="dbask"><b>Save yesterday’s plan as a template?</b><div class="dbm">'+dbkMin(a.free*60)+' free · '+a.items.map(function(i){return esc(i.n)+' '+dbkMin(i.m||i.sp)}).join(' · ')+'</div><div class="dbbt"><button class="dbp" data-a="dbkask">Save template</button><button class="dbg" data-a="dbkskip">No thanks</button></div></div>'}
 h+='<div class="dbc"><div class="dbl">FREE HOURS TODAY</div><div class="dbfr"><button class="dbq" data-a="dbkfree" data-n="-0.5" aria-label="Less">−</button><button class="dbfv" data-a="dbkfreeset">'+(d.free?dbkMin(fm):'Set')+'</button><button class="dbq" data-a="dbkfree" data-n="0.5" aria-label="More">+</button></div>'+
 '<div class="dbbar'+(over?' ov':'')+'"><i style="width:'+pct+'%"></i></div><div class="dbm">'+(fm?(over?'Over by '+dbkMin(-left):dbkMin(asg)+' assigned · '+dbkMin(left)+' left'):'Enter how many free hours you have')+'</div></div>';
@@ -3724,6 +3769,7 @@ if(a==='magarch'){var ma=by(S.mags,id);if(ma){var si=magIss(ma),ci=($('mgi'+si.i
 if(a==='magarchtog'){magOpen[id]=!magOpen[id];rShelf();rJournal();return}if(a==='magadel'){S.mags.forEach(function(m){m.arch=(m.arch||[]).filter(function(x){return x.id!=id})});save();rShelf();rJournal();return}if(a==='sqtog'){sqOpen=!sqOpen;rToday();return}if(a==='qdtog'){qdOpen=!qdOpen;rToday();return}if(a==='sttog'){stOpen=!stOpen;rToday();return}if(a==='qdone'){var qn=($('qdt').value||'').trim(),qs=$('qds').value;if(!qn)return;var qk={id:++nid,t:qn,slot:curSlot(),stat:qs,done:true,ym:ym()};S.tasks.push(qk);addPt(qs,qk.ym,1,qn,'T'+qk.id);touch(qk);qdT='';qdS=qs;save();render();return}if(a==='psend'){plSend();return}if(a==='plcopy'){var u=$('plurl');try{navigator.clipboard.writeText(plURL).then(function(){t.textContent='Copied'})}catch(e){try{u.select();document.execCommand('copy');t.textContent='Copied'}catch(e2){}}return}if(a==='plshare'){try{if(navigator.share)navigator.share({title:'Moonbound plan',url:plURL});else t.textContent='Use Copy link'}catch(e){}return}if(a==='tplan'){qtMode=false;plOpen=true;plForm=false;plEdit=null;plDay=1;rPlanner();return}
 if(a==='pday'){plDay=+t.dataset.i;rPlanner();return}
 if(a.indexOf('spo_')===0&&spAct(a,t))return;
+if(a.indexOf('cl_')===0&&clAct(a,t))return;
 if(a.indexOf('asc_')===0&&asAct(a,t))return;
 if(a==='libdel2'){var lv=$('f0')?$('f0').value:'__new';if(lv==='__new'||!curLib[+lv])return;var lh=curLib[+lv],qm2=qtMode;sheet('Delete habit?','<div style="padding:4px 0 8px">Delete "'+esc(lh.t)+'" from your habits? It won\'t be offered again and any repeat for it stops. Past entries stay in your history.</div>','Delete',function(){var nm=lh.t.toLowerCase();S.lib=S.lib.filter(function(x){return x.t.toLowerCase()!==nm});S.rec=(S.rec||[]).filter(function(r){return r.t.toLowerCase()!==nm});S.tasks.forEach(function(x){if(x.t.toLowerCase()===nm)delete x.rec});save();setTimeout(function(){composeTask(qm2)},0)});return}
 if(a==='libdel'){var iv=$('f0')?$('f0').value:'__new';if(iv!=='__new'&&curLib[+iv]){var nm=curLib[+iv].t.toLowerCase();S.lib=S.lib.filter(function(x){return x.t.toLowerCase()!==nm});save();rPlanner()}return}if(a==='pnew'){plForm=true;plEdit=null;plPre=null;rPlanner();return}if(a==='pshow'){plAll=!plAll;rPlanner();return}if(a==='pslot'){plForm=true;plEdit=null;plPre=t.dataset.s;rPlanner();return}
