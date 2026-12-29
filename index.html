@@ -1494,7 +1494,10 @@ return false}
 
 /* ===== Ascent ===== */
 var ASF='all';
-function asD(){var a=S.asc;if(!a){var Y=['Link Wakes Up Complete','The Great Deku Tree Complete','Princess of Hyrule Castle Complete','Spiritual Stone of Fire \u2013 Kakariko Village Complete','Spiritual Stone of Fire \u2013 Goron City Complete','Spiritual Stone of Fire Complete','Spiritual Stone of Water \u2013 Zora Domain Complete','Spiritual Stone of Water Complete','Three Spiritual Stones Complete'],A=['Forest Temple Mysteries \u2013 Sacred Grove Complete','Forest Temple Mysteries Complete','Disaster in Goron City','Disaster in Zora Domain','Creature of Darkness','Gerudo Fortress Complete','Missing in the Desert','Awakening the Five Sages','Light and Darkness'],k=0,mk=function(t){return{id:++k,t:t,d:0}};a=S.asc={cur:1,games:[{id:1,n:'Ocarina of Time',eras:[{n:'Young Link',f:Y.map(mk)},{n:'Adult Link',g:['Temple of Time','Pull the Master Sword \u00b7 seven years pass'],f:A.map(mk)}]}]}}return a}
+function asMl(id){var k=0,mk=function(t){return{id:++k,t:t,d:0}};return{id:id,n:'Moonlighter 2',eras:[{n:'Tresna',f:['Reopen your shop in Tresna','Make your first dungeon run','Defeat The Herald Bringer of Tekno','Reach the first Endless Vault goal'].map(mk)},{n:'Deeper',g:['The Endless Vault','Go deeper'],f:['Explore all three dungeons','Defeat Thalaam the Forgotten Ruler','Expand and customise your shop','Complete the Vault challenges'].map(mk)}]}}
+function asD(){var a=S.asc;if(!a){a=S.asc={cur:1,games:[asMl(1)]};S.ascMig=1}
+if(!S.ascMig){S.ascMig=1;a.games=a.games.filter(function(g){return g.n!=='Ocarina of Time'});if(!a.games.some(function(g){return g.n==='Moonlighter 2'})){var m=0;a.games.forEach(function(g){if(g.id>m)m=g.id});a.games.push(asMl(m+1));a.cur=m+1}else{a.cur=a.games.filter(function(g){return g.n==='Moonlighter 2'})[0].id}}
+return a}
 function asG(){var a=asD();return a.games.filter(function(g){return g.id===a.cur})[0]||a.games[0]||null}
 function asFl(g){var o=[];g.eras.forEach(function(e,ei){e.f.forEach(function(f){o.push({f:f,e:e,ei:ei})})});return o}
 function rAscent(){var el=$('ascent');if(!el)return;var g=asG();
