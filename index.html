@@ -1496,8 +1496,10 @@ return false}
 /* ===== Ascent ===== */
 var ASF='all';
 function asMl(id){var k=0,mk=function(t){return{id:++k,t:t,d:0}};return{id:id,n:'Moonlighter 2',eras:[{n:'Tresna',f:['Reopen your shop in Tresna','Make your first dungeon run','Defeat The Herald Bringer of Tekno','Reach the first Endless Vault goal'].map(mk)},{n:'Deeper',g:['The Endless Vault','Go deeper'],f:['Explore all three dungeons','Defeat Thalaam the Forgotten Ruler','Expand and customise your shop','Complete the Vault challenges'].map(mk)}]}}
-function asD(){var a=S.asc;if(!a){a=S.asc={cur:1,games:[asMl(1)]};S.ascMig=1}
+function asFw(id){var k=0,mk=function(t){return{id:++k,t:t,d:0}};return{id:id,n:'Fire Emblem: Fortune\u2019s Weave',eras:[{n:'Prologue',f:['Prologue 1','Prologue 2'].map(mk)},{n:'Part 1',g:['Part 1','Four paths'],f:['Cai\u2019s path complete','Leda\u2019s path complete','Theodora\u2019s path complete','Dietrich\u2019s path complete'].map(mk)},{n:'Part 2: War',g:['Part 2','War'],f:['The Battle of Klytius Plains','Showdown at Agris Stronghold','Beyond the Salt Road','The Storming of Dagsion','Divine Emperor Dagda','The Underworld Incarnate'].map(mk)},{n:'Part 3: Salvation',g:['Part 3','Salvation'],f:['Part 3: Salvation complete'].map(mk)}]}}
+function asD(){var a=S.asc;if(!a){a=S.asc={cur:1,games:[asFw(1)]};S.ascMig=1;S.ascMig2=1}
 if(!S.ascMig){S.ascMig=1;a.games=a.games.filter(function(g){return g.n!=='Ocarina of Time'});if(!a.games.some(function(g){return g.n==='Moonlighter 2'})){var m=0;a.games.forEach(function(g){if(g.id>m)m=g.id});a.games.push(asMl(m+1));a.cur=m+1}else{a.cur=a.games.filter(function(g){return g.n==='Moonlighter 2'})[0].id}}
+if(!S.ascMig2){S.ascMig2=1;a.games=a.games.filter(function(g){return g.n!=='Moonlighter 2'});var q=a.games.filter(function(g){return g.n==='Fire Emblem: Fortune\u2019s Weave'})[0];if(!q){var m=0;a.games.forEach(function(g){if(g.id>m)m=g.id});q=asFw(m+1);a.games.push(q)}a.cur=q.id}
 return a}
 function asG(){var a=asD();return a.games.filter(function(g){return g.id===a.cur})[0]||a.games[0]||null}
 function asFl(g){var o=[];g.eras.forEach(function(e,ei){e.f.forEach(function(f){o.push({f:f,e:e,ei:ei})})});return o}
