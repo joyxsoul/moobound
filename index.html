@@ -1230,6 +1230,14 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .clck{width:22px;height:22px;border-radius:7px;border:2px solid #b6c4ea;background:#fff;flex:none;padding:0}.clit.dn .clck{background:#17b897;border-color:#17b897;box-shadow:inset 0 0 0 3px #fff}
 .clx{flex:1;font:600 14px var(--body);color:#14203d}.clit.dn .clx{color:#9aa6c4;text-decoration:line-through}.cldel{background:none;border:0;color:#c3cbe0;font-size:13px;padding:4px}
 .cladd{display:flex;gap:6px;margin-top:8px}.cladd input{flex:1;border:1px solid #d5ddf2;border-radius:10px;padding:8px 10px;font:600 14px var(--body);background:#f7f9ff;color:#14203d}.cladd button{border:0;background:#0b4fe0;color:#fff;border-radius:10px;padding:0 14px;font:800 13px var(--body)}
+.mdbar[data-a="mdrest"]{display:none!important}
+#spoils .shopc{background:#fff!important;color:#14203d!important;box-shadow:none!important;border:1px solid #e3e8f5;border-radius:16px;margin-top:28px;padding:14px 14px 16px}
+#spoils .shopc>.ml{display:block;text-align:left;color:#8a94b3!important;font:800 11px var(--body);letter-spacing:.16em;text-transform:uppercase}
+#spoils .shopc>.tsub{text-align:left;color:#14203d!important;font:800 17px var(--body);opacity:1}
+#spoils .shopc input,#spoils .shopc textarea{background:#f3f6fd!important;color:#14203d!important;border:1px solid #dfe5f3!important}
+#spoils .shopc input::placeholder,#spoils .shopc textarea::placeholder{color:#8a94b3!important}
+#spoils .shopc .sm.grn,#spoils .shopc button.sm{background:#0b4fe0!important;color:#fff!important;box-shadow:none!important;border:0}
+#spoils .shopc .sht{background:#f3f6fd!important;border:1px solid #e3e8f5;box-shadow:none!important}
 .shdd,#shadows{display:none!important}.ivcolb{background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;font-family:inherit;cursor:pointer;display:block;max-width:100%}.tdvt{cursor:pointer}.rtcol{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer}.rtcol .hmk{display:block;margin-top:4px}.dbkdiv{margin:30px 4px 10px;padding-top:16px;border-top:1px solid rgba(140,180,255,.25);font:900 12px var(--body);letter-spacing:.22em;opacity:.75}.gcrt{margin:14px 2px 2px;font:800 10px var(--body);letter-spacing:.14em;color:#ffe9a8;opacity:.55}.gcrel{opacity:.5;filter:grayscale(1)}.gctg{display:block;margin:8px auto 4px;background:none;border:0;color:#ffe9a8;font:700 12px var(--body)}
 .gcem{padding:10px 4px;font-weight:700;opacity:.85;font-size:13px}
 
@@ -1355,6 +1363,7 @@ body.mbmain .mbcols>*{break-inside:avoid}
 body.mbmain .mbcols>.sec,body.mbmain .mbcols>.ntsec,body.mbmain .mbcols>.ntsub,body.mbmain .mbcols>.ntf,body.mbmain .mbcols>.ntt,body.mbmain .mbcols>.dbh{break-after:avoid}
 body.mbmain nav{padding:10px 16px 12px;justify-content:center;gap:12px}
 body.mbmain nav button{font-size:14px!important;padding:6px 18px!important;letter-spacing:0!important}
+body.mbmain #tartarus .mbcols{column-width:auto;display:block}body.mbmain #tarMain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}body.mbmain #tarMain .tcolB h3.ampst{margin-top:0}
 body.mbmain #sheet .panel{max-width:560px;margin:0 auto;width:100%}
 body.mbmain #sheet{align-items:center}
 body.mbmain #sheet.kb{align-items:flex-start}
@@ -1651,7 +1660,7 @@ function sdConfirm(msg,fn){sheet('Delete?','<p style="margin:4px 0 10px">'+msg+'
 function rTartarus(){var el=$('tarMain');if(!el)return;var L=S.tw||(S.tw=[]);L.forEach(function(t){if(t.arch||t.nf)return;var q=twFrac(t.note);if(!q)return;if(t.m==='p'&&!+t.p){t.p=q[1];t.nf=q[0];save()}else if(t.m==='b'&&q[4]==='f'&&!+t.d){t.t=Math.max(1,Math.round(q[3]));t.d=Math.min(t.t,Math.round(q[2]));t.nf=q[0];save()}});var live=L.filter(function(t){return!t.arch}).map(function(t,i){return{t:t,i:i}}).sort(function(a,b){return twF(b.t)-twF(a.t)||a.i-b.i}).map(function(o){return o.t}),dn=L.filter(function(t){return t.arch}).sort(function(a,b){return(b.at||'').localeCompare(a.at||'')});
 var h='<div class="pnh"><div><div class="disp title twti">Tartarus</div><div class="sub">Climb, block by block</div></div></div>'+(live.length||magH?live.map(twCard).join(''):'<div class="none" style="margin-top:14px">No towers yet. Add one to start climbing.</div>')+magH+'<div class="twadd"><button class="addop" data-a="twnew">+ New Tower</button><button class="addop" data-a="magstart">+ Magazine</button></div>';
 var mq=magCq();if(dn.length){h+='<button class="tg" style="padding:18px 0 0" data-a="twtog">Conquered ('+dn.length+') '+(twOpen?'\u25b4':'\u25be')+'</button>';if(twOpen)h+=dn.map(function(t){return'<div class="cqr"><b>'+esc(t.n)+'</b><small>'+(t.at?fd(t.at):'')+'</small><button data-a="twedit" data-id="'+t.id+'">Edit</button></div>'}).join('')}h+=mq.h;
-h+=gcHtml()+mvHtml();el.innerHTML=h}
+h+=gcHtml();el.innerHTML='<div class="tcolA">'+h+'</div><div class="tcolB">'+mvHtml()+'</div>'}
 function twSplit(n){n=String(n||'');var m=n.match(/^(.*?)\s*\/\s*(\d*\.?\d+)\s*$/);return m?[m[1],m[2]]:[n,'']}
 function twNote(){var c=($('twt')||{value:''}).value.trim(),o=($('twtot')||{value:''}).value.trim();return c?(o?c+'/'+o:c):(o?'/'+o:'')}
 function twSheet(t){var n=!t;t=t||{m:'p',p:0,d:0,t:10,n:'',note:''};
@@ -1924,7 +1933,7 @@ function mvGet(k){if(!S.mv[k]){S.mv[k]=[];for(var i=0;i<(k===ym()?4:0);i++)S.mv[
 function mvFit(el){el.style.height='0';var h=el.scrollHeight;el.style.height=h>0?h+'px':'auto'}
 function mvFitAll(){document.querySelectorAll('textarea.mvi,textarea.shi,textarea.shl').forEach(mvFit)}
 function mvFmt(v){if(!v)return'— —';var q=v.split('-'),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return M[q[1]-1]+' '+(+q[2])+(+q[0]!==new Date().getFullYear()?" '"+q[0].slice(2):'')}
-function mvHtml(){var n=new Date(),h='<h3>AMP</h3><div class="sub" style="margin:-4px 0 4px">Nights of Screenings</div>';
+function mvHtml(){var n=new Date(),h='<h3 class="ampst">AMP</h3><div class="sub" style="margin:-4px 0 4px">Nights of Screenings</div>';
 for(var i=0;i<5;i++){var d=new Date(n.getFullYear(),n.getMonth()+i,1),k=d.getFullYear()+'-'+pad(d.getMonth()+1),nm=d.toLocaleString('en-US',{month:'long'})+(d.getFullYear()!==n.getFullYear()?' '+d.getFullYear():'');
 h+='<div class="mvb"><h5>'+(i?'<b>'+nm+'</b>':'This month · <b>'+nm+'</b>')+'</h5>'+mvSort(mvGet(k)).map(function(r,ri,ar){return'<div class="mvr'+(r.d?' dn':'')+(r.lm?' lim':'')+'"><div class="mvm"><div class="mvt"><button class="mvc" data-a="mvt" data-k="'+k+'" data-id="'+r.id+'" aria-label="Watched">'+(r.d?'✓':'')+'</button><textarea class="mvi" rows="1" data-f="t" data-k="'+k+'" data-id="'+r.id+'" maxlength="80" placeholder="Movie name">'+esc(r.t)+'</textarea></div><div class="mvct"><button class="mvlm" data-a="mvlm" data-k="'+k+'" data-id="'+r.id+'" aria-pressed="'+(r.lm?'true':'false')+'">'+(r.lm?'★':'☆')+' Limited</button></div></div><div class="mvs"><label><small>RELEASE</small><b>'+mvFmt(r.rd)+'</b><input type="date" class="mvd" data-f="rd" data-k="'+k+'" data-id="'+r.id+'" value="'+esc(r.rd||'')+'" aria-label="Release date"></label><label><small>WATCH</small><b>'+mvFmt(r.wd)+'</b><input type="date" class="mvd" data-f="wd" data-k="'+k+'" data-id="'+r.id+'" value="'+esc(r.wd||'')+'" aria-label="Watch date"></label></div><button class="x" data-a="mvdel" data-k="'+k+'" data-id="'+r.id+'" aria-label="Remove">×</button></div>'}).join('')+'<button class="mvadd" data-a="mvadd" data-k="'+k+'">+ Screen Shot</button></div>'}
 return h}
