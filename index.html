@@ -1231,6 +1231,7 @@ mark{background:#ffd21f;color:#1a1300;border-radius:3px;padding:0 2px}.ivc{font:
 .clx{flex:1;font:600 14px var(--body);color:#14203d}.clit.dn .clx{color:#9aa6c4;text-decoration:line-through}.cldel{background:none;border:0;color:#c3cbe0;font-size:13px;padding:4px}
 .cladd{display:flex;gap:6px;margin-top:8px}.cladd input{flex:1;border:1px solid #d5ddf2;border-radius:10px;padding:8px 10px;font:600 14px var(--body);background:#f7f9ff;color:#14203d}.cladd button{border:0;background:#0b4fe0;color:#fff;border-radius:10px;padding:0 14px;font:800 13px var(--body)}
 .mdbar[data-a="mdrest"]{display:none!important}
+#mood:has(.mdarc){display:none!important}
 #spoils .shopc{background:#fff!important;color:#14203d!important;box-shadow:none!important;border:1px solid #e3e8f5;border-radius:16px;margin-top:28px;padding:14px 14px 16px}
 #spoils .shopc>.ml{display:block;text-align:left;color:#8a94b3!important;font:800 11px var(--body);letter-spacing:.16em;text-transform:uppercase}
 #spoils .shopc>.tsub{text-align:left;color:#14203d!important;font:800 17px var(--body);opacity:1}
@@ -1722,7 +1723,7 @@ h+='</div><div style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:c
 var cnt={};Object.keys(D).forEach(function(k){D[k].forEach(function(e){cnt[e.k]=(cnt[e.k]||0)+1})});
 h+=moodPie(cnt);
 var bnd='<div style="margin-top:30px;border-top:1px solid #1b2859;padding-top:20px">'+bondsH+'</div>';
-if(MBLITE||S.mdArcOff){el.innerHTML=h+bnd+'<div id="shadows"></div>'+(MBLITE?'':'<button class="mdbar" data-a="mdarc">Archive Mood &amp; Bonds</button>')}
+el.style.display=(MBLITE||S.mdArcOff)?'':'none';if(MBLITE||S.mdArcOff){el.innerHTML=h+bnd+'<div id="shadows"></div>'+(MBLITE?'':'<button class="mdbar" data-a="mdarc">Archive Mood &amp; Bonds</button>')}
 else{el.innerHTML='<div class="mdarc" style="display:none">'+h+bnd+'</div><button class="shdd" data-a="shtog" aria-expanded="'+(S.shOpen?'true':'false')+'"><span>Shadows</span><span>'+(S.shOpen?'\u25b4':'\u25be')+'</span></button><div id="shadows" style="display:'+(S.shOpen?'block':'none')+'"></div><button class="mdbar" data-a="mdrest">Archived: Mood, Bonds \u00b7 Restore</button>'}
 rShadows();pnApply()}
 function moodSheet(k,date,e){var m=mInfo(k),tm=e?new Date(e.t):new Date();
